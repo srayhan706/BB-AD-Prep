@@ -1,21 +1,89 @@
-# 📚 BB AD (ICT) Exam Preparation: Syllabus Index
+# 📚 BB AD (ICT) Exam Preparation: Index
 
-> Folder layout follows `00 - Syllabus/wholesyllabus.png` (AP Exam Preparation Strategy: Important IT Topics for MCQ and Written).
-> ✅ = notes ready | 🔗 = partly covered by another folder's notes | ⬜ = not started
+> Source of truth: `00 - Syllabus/bb ad ict syllabus.pdf` (Bangladesh Bank circular 95/2026, dated 03-12-2026). `00 - Syllabus/wholesyllabus.png` gives the older, more detailed topic breakdown used for sub-topics.
+> ✅ = ready | 🔗 = partly covered elsewhere | ⬜ = not started
 
-| # | Topic | Syllabus sub-topics | Notes |
-|---|-------|---------------------|-------|
-| 01 | [Data Structures and Algorithms](01%20-%20Data%20Structures%20and%20Algorithms/) | Stack, Queue, Linked List, Array, Tree · BST, Heap, Graph, Hashing · Sorting & Searching · Recursion, BFS, DFS · Time & Space Complexity · Big-O | ✅ `DSA_Exam_Questions.md` |
-| 02 | [Object-Oriented Programming](02%20-%20Object-Oriented%20Programming/) | Class, Object, Constructor, Destructor · Inheritance, Polymorphism, Encapsulation · Abstraction, Method Overloading · Method Overriding, Abstract Class · Interface, Exception Handling · Access Modifiers | ✅ `OOP_Exam_Questions.md` |
-| 03 | [Database Management System](03%20-%20Database%20Management%20System/) | Primary/Foreign/Candidate Key · Super Key, Normalization (1NF–BCNF) · Functional Dependency, ER Diagram · SQL, JOIN, Subquery · GROUP BY, HAVING, Aggregates · Views, Indexing, Transactions, ACID · Serializability, Deadlock · B-Tree, B+ Tree | ✅ `DBMS_Exam_Questions.md` |
-| 04 | [Computer Networking](04%20-%20Computer%20Networking/) | OSI, TCP/IP · TCP vs UDP, IPv4, IPv6 · Subnetting, CIDR, VLSM · DNS, DHCP, NAT, ARP, ICMP · Routing, Switching, VLAN · 3-Way Handshake · HTTP/HTTPS, FTP · SMTP, POP3, IMAP · Network Security | ✅ `Networking_Exam_Questions.md` |
-| 05 | [Data Communication](05%20-%20Data%20Communication/) | Analog/Digital Signals · Transmission Modes · Serial vs Parallel · Sync vs Async · Bandwidth, Throughput, Latency · Attenuation, Noise, Modulation · FDM/TDM/WDM · Transmission Media · Error Detection, CRC, Checksum · Hamming Code | ✅ `DataComm_Exam_Questions.md` (+ 🔗 Networking notes A2, A3, Q16–Q22 for CRC/Hamming/checksum/Nyquist worked problems) |
-| 06 | [Operating System](06%20-%20Operating%20System/) | Process vs Thread, States · CPU Scheduling (FCFS, SJF, RR, Priority) · Synchronization, Semaphore, Mutex · Deadlock · Paging, Segmentation, Virtual Memory · Page Replacement (FIFO, LRU, Optimal) · Fragmentation · Disk Scheduling, File Systems | ✅ `OS_Exam_Questions.md` |
-| 07 | [Software Engineering](07%20-%20Software%20Engineering/) | SDLC, Waterfall, Spiral · Agile, Scrum · Requirement Analysis, Design · Unit/Integration/System/Acceptance Testing · Black-box vs White-box · Verification vs Validation · Cohesion vs Coupling, UML · Design Patterns, Maintenance · COCOMO | ✅ `SE_Exam_Questions.md` |
-| 08 | [Cyber Security and Cryptography](08%20-%20Cyber%20Security%20and%20Cryptography/) | CIA Triad, AuthN vs AuthZ · Access Control · Symmetric vs Asymmetric · AES, DES, RSA · Hashing, SHA · Digital Signature, Certificate · PKI, SSL/TLS · Firewall, IDS/IPS, VPN · Malware types · Ransomware, Phishing, DoS/DDoS · SQLi, XSS, CSRF · MFA, Auditing | ✅ `Security_Exam_Questions.md` |
-| 09 | [Computer Fundamentals and Architecture](09%20-%20Computer%20Fundamentals%20and%20Architecture/) | Number Systems, Binary Arithmetic · 1's/2's Complement · Boolean Algebra, Logic Gates, K-Map · CPU, ALU, CU, Registers · RAM, ROM, SRAM, DRAM, Cache · Memory Hierarchy · Instruction Cycle, Interrupt · Pipelining, RISC vs CISC · Endianness, Addressing Modes | ✅ `CFA_Exam_Questions.md` |
-| 10 | [Programming Fundamentals](10%20-%20Programming%20Fundamentals/) | C/C++ Data Types, Operators · Control Statements, Functions · Arrays, Strings, Pointers · Recursion, Structures, Unions · Storage Classes, Scope · Dynamic Allocation · File Handling, Precedence · Output Prediction · Compiler vs Interpreter · Java (JVM, JRE, JDK) | ✅ `PF_Exam_Questions.md` |
-| 11 | [Cloud Computing and Data Center](11%20-%20Cloud%20Computing%20and%20Data%20Center/) | IaaS, PaaS, SaaS · Public/Private/Hybrid · Virtualization, VM · Container, Hypervisor, Docker · RAID, Storage · Load Balancing, HA · Fault Tolerance, Backup · Disaster Recovery · DC Architecture · BCP | ✅ `Cloud_Exam_Questions.md` |
-| 12 | [Microprocessor and Digital Logic](12%20-%20Microprocessor%20and%20Digital%20Logic/) | 8085 & 8086 Architecture · Registers, Address/Data Bus · Control Bus · Instruction Set, Addressing Modes · Interrupts, Memory-Mapped I/O · I/O-Mapped I/O · MUX, DEMUX · Encoder, Decoder · Flip-Flops, Counters · Combinational vs Sequential | ✅ `Microprocessor_Exam_Questions.md` |
-| 13 | [Web Technology and Internet](13%20-%20Web%20Technology%20and%20Internet/) | HTML, CSS, JS · Client-Server · HTTP Methods · Status Codes · REST API · Cookies vs Sessions · JSON vs XML · Web vs App Server · Auth Tokens · Web Security | ✅ `Web_Exam_Questions.md` |
-| 14 | [Extra: Automata Theory](14%20-%20Extra%20-%20Automata%20Theory/) | Not in the image syllabus; kept from earlier prep | ✅ `Automata_Exam_Questions.md` + PDF |
+## Exam pattern
+
+| Preliminary (MCQ) | Marks | | Written | Marks |
+|---|---|---|---|---|
+| ICT | 70 | | ICT | 150 |
+| General Knowledge | 10 | | Focus Writing in English | 10 |
+| IQ and Mathematics | 20 | | Bangla to English Translation | 10 |
+| **Total** | **100** | | Fundamentals of Statistics | 10 |
+| | | | General Math Problems | 20 |
+| | | | **Total** | **200** |
+
+**Negative marking (Preliminary):** +1 for a correct answer, −0.25 for a wrong one. With 4 options, a blind guess is still worth +0.06 marks on average, and ruling out one option raises that to +0.17. So answer whenever you can eliminate at least one option.
+
+## Preliminary: MCQ banks (study the PDFs)
+
+📌 **Start here:** [`Preliminary/Study_Priority_Guide.pdf`](Preliminary/Study_Priority_Guide.pdf) ranks every topic and sub-topic by priority, with a 6-week plan.
+
+Each folder has a `*_MCQ.md` and a same-named `*_MCQ.pdf` with every answer printed in a green box. **Core** = MCQs moved from the earlier topic notes (Part A of each file); **New** = the newer practice set (Part B).
+
+| # | ICT topic (circular 95/2026) | File | Core | New | Total |
+|---|---|---|---|---|---|
+| 01 | [Data Structures and Algorithms](Preliminary/ICT/01%20-%20Data%20Structures%20and%20Algorithms/) | `DSA_MCQ` | 67 | 105 | 172 ✅ |
+| 02 | [Digital Logic and Computer Architecture](Preliminary/ICT/02%20-%20Digital%20Logic%20and%20Computer%20Architecture/) | `DigitalLogic_MCQ` | 102 | 105 | 207 ✅ |
+| 03 | [Software Engineering](Preliminary/ICT/03%20-%20Software%20Engineering/) | `SE_MCQ` | 47 | 95 | 142 ✅ |
+| 04 | [Structured and Object-Oriented Programming](Preliminary/ICT/04%20-%20Structured%20and%20Object-Oriented%20Programming/) | `Programming_MCQ` | 106 | 98 | 204 ✅ |
+| 05 | [Database Management System](Preliminary/ICT/05%20-%20Database%20Management%20System/) | `DBMS_MCQ` | 60 | 83 | 143 ✅ |
+| 06 | [Client-Server, Web Programming and Internet](Preliminary/ICT/06%20-%20Client-Server,%20Web%20Programming%20and%20Internet/) | `Web_MCQ` | 53 | 95 | 148 ✅ |
+| 07 | [Cybersecurity, Secure Programming and Data Security](Preliminary/ICT/07%20-%20Cybersecurity,%20Secure%20Programming%20and%20Data%20Security/) | `Security_MCQ` | 52 | 95 | 147 ✅ |
+| 08 | [Data Communication](Preliminary/ICT/08%20-%20Data%20Communication/) | `DataComm_MCQ` | 47 | 72 | 119 ✅ |
+| 09 | [Computer Networking](Preliminary/ICT/09%20-%20Computer%20Networking/) | `Networking_MCQ` | 130 | 93 | 223 ✅ |
+| 10 | [Operating System](Preliminary/ICT/10%20-%20Operating%20System/) | `OS_MCQ` | 53 | 74 | 127 ✅ |
+| 11 | [Emerging Technologies and Big Data](Preliminary/ICT/11%20-%20Emerging%20Technologies%20and%20Big%20Data/) | `EmergingTech_MCQ` | 0 | 89 | 89 ✅ |
+| 12 | [Fintech, Payment Systems and CBDC](Preliminary/ICT/12%20-%20Fintech,%20Payment%20Systems%20and%20CBDC/) | `Fintech_MCQ` | 0 | 89 | 89 ✅ |
+| 13 | [Data Centre, Cloud Computing and Virtualization](Preliminary/ICT/13%20-%20Data%20Centre,%20Cloud%20Computing%20and%20Virtualization/) | `Cloud_MCQ` | 45 | 79 | 124 ✅ |
+| 14 | [Extra: Automata Theory](Preliminary/ICT/14%20-%20Extra%20-%20Automata%20Theory/) (not in the circular) | `Automata_MCQ` | 87 | 0 | 87 ✅ |
+
+| Non-ICT | File | Questions |
+|---|---|---|
+| [IQ (mental ability)](Preliminary/IQ%20and%20Mathematics/) | `IQ_MCQ` | 88 ✅ |
+| [Mathematics](Preliminary/IQ%20and%20Mathematics/) | `Math_MCQ` | 118 ✅ |
+| General Knowledge | | ⬜ |
+
+## Notes: revision sheets (read these first)
+
+`Notes/` holds short 3–4 page revision sheets for the 🔴 P1 and 🟠 P2 ICT topics. Files are **numbered in priority order** (01 = most important), and every section inside is tagged 🔴 P1 / 🟠 P2 / 🟢 P3, matching [`Study_Priority_Guide`](Preliminary/Study_Priority_Guide.md). Each ends with an "Exam traps" list and points to the matching MCQ and written files. Every file has a same-named PDF.
+
+| # | Topic | File | Priority |
+|---|---|---|---|
+| 01 | Computer Networking | [`01_Networking_Notes`](Notes/01_Networking_Notes.md) | 🔴 P1 ✅ |
+| 02 | Database Management System | [`02_DBMS_Notes`](Notes/02_DBMS_Notes.md) | 🔴 P1 ✅ |
+| 03 | Structured and Object-Oriented Programming | [`03_Programming_Notes`](Notes/03_Programming_Notes.md) | 🔴 P1 ✅ |
+| 04 | Data Structures and Algorithms | [`04_DSA_Notes`](Notes/04_DSA_Notes.md) | 🔴 P1 ✅ |
+| 05 | Operating System | [`05_OS_Notes`](Notes/05_OS_Notes.md) | 🔴 P1 ✅ |
+| 06 | Cybersecurity, Secure Programming and Data Security | [`06_Security_Notes`](Notes/06_Security_Notes.md) | 🔴 P1 ✅ |
+| 07 | Fintech, Payment Systems and CBDC | [`07_Fintech_Notes`](Notes/07_Fintech_Notes.md) | 🔴 P1 ✅ |
+| 08 | Digital Logic and Computer Architecture | [`08_DigitalLogic_Notes`](Notes/08_DigitalLogic_Notes.md) | 🟠 P2 ✅ |
+| 09 | Software Engineering | [`09_SE_Notes`](Notes/09_SE_Notes.md) | 🟠 P2 ✅ |
+| 10 | Client-Server, Web Programming and Internet | [`10_Web_Notes`](Notes/10_Web_Notes.md) | 🟠 P2 ✅ |
+| 11 | Emerging Technologies and Big Data | [`11_EmergingTech_Notes`](Notes/11_EmergingTech_Notes.md) | 🟠 P2 ✅ |
+| 12 | Data Centre, Cloud Computing and Virtualization | [`12_Cloud_Notes`](Notes/12_Cloud_Notes.md) | 🟠 P2 ✅ |
+| | Data Communication (🟢 P3), Automata (not in circular), Math/IQ formulas | | ⬜ |
+
+## Written: model-answer banks
+
+`Written/ICT/` keeps the earlier topic notes with their MCQs removed: Part B holds written questions with full model answers and Part C is the cheat sheet. Each file has a PDF beside it.
+
+| # | Folder | File |
+|---|---|---|
+| 01 | [Data Structures and Algorithms](Written/ICT/01%20-%20Data%20Structures%20and%20Algorithms/) | `DSA_Written` ✅ |
+| 02 | [Object-Oriented Programming](Written/ICT/02%20-%20Object-Oriented%20Programming/) | `OOP_Written` ✅ |
+| 03 | [Database Management System](Written/ICT/03%20-%20Database%20Management%20System/) | `DBMS_Written` ✅ |
+| 04 | [Computer Networking](Written/ICT/04%20-%20Computer%20Networking/) | `Networking_Written` · `IP_Address_Problems` ✅ |
+| 05 | [Data Communication](Written/ICT/05%20-%20Data%20Communication/) | `DataComm_Written` ✅ (🔗 Networking Q16–Q22 for CRC/Hamming/checksum/Nyquist) |
+| 06 | [Operating System](Written/ICT/06%20-%20Operating%20System/) | `OS_Written` ✅ |
+| 07 | [Software Engineering](Written/ICT/07%20-%20Software%20Engineering/) | `SE_Written` ✅ |
+| 08 | [Cyber Security and Cryptography](Written/ICT/08%20-%20Cyber%20Security%20and%20Cryptography/) | `Security_Written` ✅ |
+| 09 | [Computer Fundamentals and Architecture](Written/ICT/09%20-%20Computer%20Fundamentals%20and%20Architecture/) | `CFA_Written` ✅ |
+| 10 | [Programming Fundamentals](Written/ICT/10%20-%20Programming%20Fundamentals/) | `PF_Written` ✅ |
+| 11 | [Cloud Computing and Data Center](Written/ICT/11%20-%20Cloud%20Computing%20and%20Data%20Center/) | `Cloud_Written` ✅ |
+| 12 | [Microprocessor and Digital Logic](Written/ICT/12%20-%20Microprocessor%20and%20Digital%20Logic/) | `Microprocessor_Written` ✅ |
+| 13 | [Web Technology and Internet](Written/ICT/13%20-%20Web%20Technology%20and%20Internet/) | `Web_Written` ✅ |
+| 14 | [Extra: Automata Theory](Written/ICT/14%20-%20Extra%20-%20Automata%20Theory/) | `Automata_Written` ✅ (+ course PDF) |
+| | Emerging Tech, Fintech, Payment Systems, CBDC, Big Data, Secure Programming (new in circular 95/2026) | ⬜ |
+| | Focus Writing · Bangla→English Translation · Statistics · General Math | ⬜ |

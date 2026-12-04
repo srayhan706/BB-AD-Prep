@@ -8,39 +8,41 @@ Not a software project: it is a self-study question bank for the **Bangladesh Ba
 
 ## Layout
 
-- `00 - Syllabus/wholesyllabus.png` is the source of truth for topics. The numbered folders `01`–`13` mirror its 13 topics in order; `14 - Extra - Automata Theory` is outside that syllabus and kept from earlier prep.
-- Each topic folder holds one `<Short>_Exam_Questions.md` (e.g. `DSA_`, `OOP_`, `DBMS_`, `Networking_`, `OS_`, `Automata_`) plus a same-named `.pdf` export. All 14 topics have notes and PDFs.
-- `README.md` is the syllabus index: one table row per topic with its sub-topics and a status (✅ notes ready, 🔗 partly covered by another folder's notes, ⬜ not started). **Update the status cell whenever notes are added for a topic.** `README.pdf` is its export.
+- `00 - Syllabus/bb ad ict syllabus.pdf` (BB circular 95/2026) is the source of truth: Preliminary = ICT 70 + GK 10 + IQ & Math 20 (MCQ, −0.25 per wrong answer); Written = ICT 150 + English writing, translation, statistics, math. Its ICT list sets the topic scope; `wholesyllabus.png` is the older, finer-grained sub-topic list.
+- The repo is split by exam stage:
+  - `Preliminary/ICT/01`–`13` follow the circular's ICT list (`14 - Extra - Automata Theory` is outside it); `Preliminary/IQ and Mathematics/` holds `IQ_MCQ` and `Math_MCQ`. Each folder has one `<Short>_MCQ.md` + same-named PDF. These are MCQ-only.
+  - `Written/ICT/01`–`14` are the original topic folders (old numbering, which differs from Preliminary's). Each `<Short>_Written.md` keeps Part B (written Q&A) and Part C (cheat sheet); its Part A MCQs were moved to the matching Preliminary file. `04` also has `IP_Address_Problems.md`. `14` also holds `Automata Theory 2024 - 2025v2 .pdf`, source course material, not an export: never regenerate or overwrite it.
+- `Notes/` holds short revision sheets (`NN_<Short>_Notes.md` + PDF) for the 12 P1/P2 ICT topics. `NN` is the priority rank from `Preliminary/Study_Priority_Guide.md`, not the syllabus number; sections are tagged 🔴 P1 / 🟠 P2 / 🟢 P3 and each file ends with "⚠️ Exam traps".
+- Old-to-new mapping for MCQs: CFA + Microprocessor → Preliminary 02 Digital Logic; PF + OOP → 04 Programming; Networking + IP_Address_Problems → 09 Networking; Web → 06; Security → 07; Cloud → 13.
+- `README.md` is the index (exam pattern, per-file question counts, ✅/🔗/⬜ status). **Update its counts/status whenever questions or notes are added.** `README.pdf` is its export.
 
-## Structure of a question-bank file
+## Structure of a Preliminary MCQ file
 
-New topic files should follow the existing ones (`01 - Data Structures and Algorithms/DSA_Exam_Questions.md` is a good template):
+`# <emoji> <Topic>: Preliminary MCQ Bank for Bangladesh Bank AD (ICT)`, a blockquote (syllabus basis from the circular + sub-topics, reference texts, how-to-use with the marking scheme, ⭐/🧮 legend), `## 📑 Table of Contents`, then `# Part A: Core MCQs` (moved from the old notes) and `# Part B: Practice Set` (newer questions), each split into `## A1. …` / `## B1. …` sections. Files with no moved MCQs (Emerging Tech, Fintech, IQ, Math) have a single `# Part A: MCQ`. MCQs are numbered continuously through the whole file:
 
-1. `# <emoji> <Topic>: Question Bank for Bangladesh Bank AD (ICT)`
-2. A blockquote with the **syllabus basis** (the sub-topics copied from `wholesyllabus.png` / README row), reference textbooks, a "How to use" line, and the legend: ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority), 🧮 = numerical / trace problem.
-3. `## 📑 Table of Contents` with anchor links.
-4. `# Part A: MCQ (Preliminary)`, split into `## A1. …`, `## A2. …` sections by sub-topic. Each MCQ is numbered continuously across sections:
-   ```markdown
-   **3.** ⭐ The postfix form of `A + B * C` is:
-   - (a) `AB+C*`
-   - (b) `ABC*+`
-   - (c) `+A*BC`
-   - (d) `AB*C+`
+```markdown
+**3.** ⭐ The postfix form of `A + B * C` is:
+- (a) `AB+C*`
+- (b) `ABC*+`
+- (c) `+A*BC`
+- (d) `AB*C+`
 
-   <details><summary>Answer</summary>
+<details><summary>Answer</summary>
 
-   **(b) `ABC*+`:** short explanation of why, plus the common trap.
-   </details>
-   ```
-   (The blank line after `<summary>` is required for the Markdown inside to render.)
-5. `# Part B: Written …` with `### Qn. ⭐⭐ <question>` headings and full model answers: comparison tables (aim for 5+ rows on "differentiate" questions), formula-first worked numericals, and ASCII/box-drawing diagrams in code blocks.
-6. `# Part C: Last-Minute Cheat Sheet`: dense bullet list of facts and traps.
+**(b) `ABC*+`:** short explanation of why, plus the common trap.
+</details>
+```
+(The blank line after `<summary>` is required for the Markdown inside to render.) When adding questions, renumber everything after the insertion point and check the question doesn't repeat an existing one in that file. Verify numerical/code-output answers by computing or running them; Bangladesh-specific facts (payment-system launch years, laws, limits) change by circular, so prefer stable facts and leave out exact limits you are not sure of.
 
-Style: answers use `**Bold label:** explanation`; colons are preferred over em dashes. Coverage of a topic in another folder is cross-referenced rather than duplicated (e.g. Data Communication points to the Networking notes' sections A2, A3, Q16–Q22).
+## Structure of a Written file
+
+H1 `…: Written Question Bank …`, blockquote, TOC, then `# Part B: Written …` with `### Qn. ⭐⭐ <question>` headings and full model answers (comparison tables with 5+ rows on "differentiate" questions, formula-first numericals, ASCII diagrams in code blocks) and `# Part C: Last-Minute Cheat Sheet`. Part letters start at B because Part A moved out; keep them so `Qn` cross-references stay valid.
+
+Style: answers use `**Bold label:** explanation`; colons are preferred over em dashes. Cross-reference coverage in another file rather than duplicating it.
 
 ## PDFs
 
-PDFs are printed from rendered Markdown with headless Microsoft Edge (PDF title = file name with spaces, e.g. "DBMS Exam Questions"). No export script is checked in; the 2026-10 exports used this pipeline:
+PDFs are printed from rendered Markdown with headless Microsoft Edge (PDF title = file name with spaces, e.g. "DBMS MCQ"). No export script or `style.css` is checked in (recreate the CSS from the specs in step 2, in the scratchpad, not the repo); the 2026-10 exports used this pipeline (pandoc 2.12 at `/opt/anaconda3/bin/pandoc`):
 
 1. Rewrite `<details><summary>Answer</summary>` → `<div class="answer"><div class="answer-label">Answer</div>` and `</details>` → `</div>`, so answers print expanded in a green box.
 2. `pandoc -f gfm -t html5 --standalone --self-contained --highlight-style=tango --css style.css` (A4, 15 mm margins; blue `#0b3d91` headings; each `#` Part starts a new page; code blocks at 8pt so ~100-char ASCII diagrams fit).
