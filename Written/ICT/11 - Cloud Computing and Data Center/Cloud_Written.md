@@ -5,7 +5,7 @@
 >
 > **How to use:** Written-exam bank: Part B has full model answers, Part C is the night-before cheat sheet. This topic's MCQs (old Part A) now live in `Preliminary/ICT/13 - Data Centre, Cloud Computing and Virtualization/Cloud_MCQ.md`.
 >
-> ⭐ = very frequently asked  |  🧮 = numerical / trace problem (written exam favourite)
+> ⭐ = very frequently asked  |  🧮 = numerical / trace problem (written exam favourite)  |  📜 = asked in a previous exam (source in brackets)
 
 ---
 
@@ -338,6 +338,63 @@ A = 1 − (1 − 0.995)² = 1 − 0.000025 = **99.9975%**
 **Efficiency metric:** PUE = Total facility power / IT power (ideal 1.0; typical 1.2–1.8).
 
 **Banking context:** banks typically run a **primary DC**, a **near DR** (synchronous replication, same city) and a **far DR** (asynchronous, different seismic zone/city).
+
+---
+
+### Q12. ⭐⭐⭐ 📜 Bangladesh Bank has internal client-server systems that communicate with a mail server, a DNS server and a web server. Draw a diagram showing how firewalls should secure these servers. *(BB AD ICT 2025 written)*
+
+**Design principle:** place every server that must be reachable from the Internet (web, mail relay, public DNS) in a **DMZ** between two firewalls, and keep internal application and database servers behind the second (internal) firewall. A compromised DMZ server then gives no direct path to the core network (**defence in depth**).
+
+```
+                                   INTERNET
+                                       |
+                              +-----------------+
+                              |  Border router  |  (ACLs, anti-spoofing, DDoS scrubbing upstream)
+                              +-----------------+
+                                       |
+                        +-----------------------------+
+                        |  External firewall (NGFW)   |  allow only: 443 -> web, 25 -> mail relay,
+                        |  + IPS                      |  53 -> DNS; deny everything else
+                        +-----------------------------+
+                                       |
+       ==================================  DMZ  ===================================
+          |                    |                     |                    |
+   +-------------+     +---------------+     +---------------+     +-------------+
+   | Web server  |     | Mail relay /  |     | Public DNS    |     | Reverse     |
+   | (behind WAF)|     | email gateway |     | (authoritative|     | proxy / WAF |
+   +-------------+     | (spam, AV)    |     |  only)        |     +-------------+
+                       +---------------+     +---------------+
+       ===========================================================================
+                                       |
+                        +-----------------------------+
+                        |  Internal firewall          |  DMZ -> inside only on specific ports
+                        |  (different vendor ideal)   |  (web -> app 8443, relay -> mail 25)
+                        +-----------------------------+
+                                       |
+        +------------------+-------------------+-------------------+------------------+
+        |                  |                   |                   |                  |
+ +-------------+   +---------------+   +---------------+   +---------------+   +-------------+
+ | Internal    |   | Application   |   | Database      |   | Internal mail |   | Internal    |
+ | clients     |   | servers       |   | servers (most |   | server        |   | DNS / AD    |
+ | (staff PCs) |   |               |   | protected)    |   | (Exchange)    |   |             |
+ +-------------+   +---------------+   +---------------+   +---------------+   +-------------+
+        \_______________________ SIEM / SOC monitors logs from all zones ____________________/
+```
+
+**Firewall rules (examples):**
+
+| From → To | Allowed | Reason |
+|---|---|---|
+| Internet → web server (DMZ) | TCP 443 (and 80 redirected to 443) | Public website |
+| Internet → mail relay (DMZ) | TCP 25 | Incoming email |
+| Internet → public DNS (DMZ) | UDP/TCP 53 | Name resolution for bank domains |
+| DMZ web → internal app server | Only the specific app port | Web tier calls the business logic |
+| DMZ relay → internal mail server | TCP 25 | Deliver filtered mail |
+| Internal clients → Internet | Through a proxy (HTTP/HTTPS) | Content filtering, malware scanning |
+| Internet → internal network | **Denied** | Default deny |
+| Any → database servers | Only from application servers | Least privilege |
+
+**Additional controls:** NGFW with **IPS**, **WAF** for the web server, email gateway with anti-spam/anti-malware and SPF/DKIM/DMARC, **split DNS** (public DNS answers only public names), VLAN segmentation inside, a separate highly restricted zone for SWIFT/payment systems, VPN with MFA for remote access, centralised logging to a **SIEM**, regular patching and VA/PT. Firewall and IDS/IPS types: Security_Written Q6.
 
 ---
 

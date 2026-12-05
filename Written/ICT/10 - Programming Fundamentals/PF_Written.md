@@ -5,7 +5,7 @@
 >
 > **How to use:** Written-exam bank: Part B has full model answers, Part C is the night-before cheat sheet. This topic's MCQs (old Part A) now live in `Preliminary/ICT/04 - Structured and Object-Oriented Programming/Programming_MCQ.md`.
 >
-> ⭐ = very frequently asked  |  🧮 = output prediction / trace problem (written exam favourite)
+> ⭐ = very frequently asked  |  🧮 = output prediction / trace problem (written exam favourite)  |  📜 = asked in a previous exam (source in brackets)
 >
 > Assume a typical 64-bit system: `int` = 4 bytes, `char` = 1, `float` = 4, `double` = 8, pointer = 8, unless stated otherwise.
 >
@@ -426,6 +426,87 @@ int main() {
 | Exception handling | No (error codes) | Yes | Yes (checked + unchecked) |
 | Header files | Yes | Yes | No (packages, `import`) |
 | Pass by | Value | Value and reference | Value (references copied) |
+
+---
+
+### Q13. ⭐⭐⭐ 📜 Write a program (any language) to print the common elements of two arrays and the total number of common elements. Assume the elements of each array are distinct. *(BB AD ICT 2025 written)*
+
+**Algorithm (nested loops):** for each element of A, search B; on a match print it, increase the count and stop searching (elements are distinct, so there is at most one match).
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int a[] = {10, 20, 30, 40, 50};
+    int b[] = {30, 60, 20, 70};
+    int n = sizeof(a) / sizeof(a[0]);
+    int m = sizeof(b) / sizeof(b[0]);
+    int count = 0;
+
+    printf("Common elements:");
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            if (a[i] == b[j]) {          /* elements are distinct, so stop at the first match */
+                printf(" %d", a[i]);
+                count++;
+                break;
+            }
+        }
+    }
+    printf("\nTotal common elements: %d\n", count);
+    return 0;
+}
+```
+
+**Output (verified):**
+```
+Common elements: 20 30
+Total common elements: 2
+```
+
+**Complexity:** O(n × m) time, O(1) extra space.
+
+**Better approaches (mention for full marks):**
+- **Sort both arrays, then two pointers:** O(n log n + m log m) time. Advance the pointer at the smaller value; equal values are common.
+- **Hashing:** put A in a hash set, then look up each element of B: O(n + m) average time, O(n) space. In Python: `common = set(a) & set(b); print(sorted(common), len(common))`.
+
+---
+
+### Q14. ⭐⭐ 📜 Given two integers A and B, write a program to compute their least common multiple (LCM). *(BB Assistant Programmer 2023 written)*
+
+**Formula:** LCM(a, b) = a × b / GCD(a, b). GCD by Euclid's algorithm: GCD(a, b) = GCD(b, a mod b), and GCD(a, 0) = a.
+
+**Trace:** GCD(14, 8): 14 mod 8 = 6 → GCD(8, 6) → 8 mod 6 = 2 → GCD(6, 2) → 6 mod 2 = 0 → **2**.\
+LCM = 14 / 2 × 8 = **56**.
+
+```c
+#include <stdio.h>
+
+long gcd(long a, long b) {           /* Euclid: gcd(a, b) = gcd(b, a mod b) */
+    while (b != 0) {
+        long r = a % b;
+        a = b;
+        b = r;
+    }
+    return a;
+}
+
+int main(void) {
+    long a, b;
+    printf("Enter two positive integers: ");
+    if (scanf("%ld %ld", &a, &b) != 2 || a <= 0 || b <= 0) {
+        printf("Invalid input\n");
+        return 1;
+    }
+    long lcm = a / gcd(a, b) * b;    /* divide first to avoid overflow */
+    printf("LCM of %ld and %ld is %ld\n", a, b, lcm);
+    return 0;
+}
+```
+
+**Sample runs (verified):** input `14 8` → `LCM of 14 and 8 is 56`; input `21 6` → `LCM of 21 and 6 is 42`.
+
+**Why this method:** Euclid's GCD takes O(log min(a, b)) steps. The brute-force alternative (start at max(a, b) and increase until both divide it) is correct but can take up to a × b steps. Dividing before multiplying avoids integer overflow.
 
 ---
 

@@ -41,6 +41,8 @@
 | 14 | Automata Theory | 🟢 P3 | 0–1 | `14 Automata_MCQ` | Not in the circular; skip unless everything else is done |
 
 > **80/20 rule:** ranks 1–7 cover roughly **40–50 of the 70 ICT marks**. Master them before going deep anywhere else.
+>
+> 📜 **Previous papers:** section 7 analyses the BB AD (ICT) 2025 papers, the BB Assistant Programmer 2023 papers and the 49th BCS Computer Science 2025 MCQs. Each MCQ PDF now ends with a "Previous-Exam Questions" section.
 
 ---
 
@@ -131,6 +133,7 @@
 |---|---|---|
 | 🔴 | **Number-system conversion**, 1's/2's complement, signed ranges | A1, A2, B1, B2 |
 | 🔴 | **Boolean algebra, universal gates, De Morgan, K-map** | A3, B3 |
+| 🟠 | **Basic electronics** (rectifier, Zener diode, Ohm's law, series/parallel resistors): 6 of 39 technical MCQs in BB AD 2025 | B8 |
 | 🟠 | Memory hierarchy, cache, RAM/ROM types | A5, B6 |
 | 🟠 | MUX/decoder/adders; flip-flops, counters | A11, A12, B4, B5 |
 | 🟠 | Pipelining, RISC vs CISC, endianness, addressing modes | A6, B6 |
@@ -226,3 +229,67 @@ No GK bank exists yet. Spend at most **30 minutes a day** on:
 2. Second pass: redo only the ticked questions. Third pass: redo the ones you still get wrong.
 3. Questions marked ⭐ in the PDFs are the most frequently asked; do all of them even when short of time.
 4. The 🔴 topics in the ICT table also carry the most written marks, so time spent on them counts twice.
+
+---
+
+## 7. What previous papers show
+
+> **Sources:** `00 - Syllabus/49th_BCS_CS_MCQ_Solutions.pdf` (49th BCS Computer Science 2025, MCQ 101–200), and question reconstructions of the **Bangladesh Bank AD (ICT) exam of 7 February 2025** (MCQ and written) and the **Bangladesh Bank Assistant Programmer 2023** papers published on it.jobqns.com. The bank papers are **unofficial reconstructions** from candidates, so their wording and answer keys were checked and corrected where needed. The 2025 AD paper was set before circular 95/2026, which added Fintech, CBDC, Big Data and Data Centre topics.
+
+### 7.1 BB AD (ICT) 2025 MCQ: technical questions by topic (39 questions)
+
+| Topic | Questions | Share | Examples |
+|---|---|---|---|
+| Data Structures & Algorithms | 8 | 21% | Heap for priority queue (asked twice), queue/stack applications, merge sort worst case, sorted linked-list insertion Θ(n²), linear vs binary search |
+| DBMS | 6 | 15% | ACID (atomicity, durability), SQL clause order (FROM first), DDL vs DML, indexing |
+| **Basic electronics** | 6 | 15% | Rectifier (asked twice), Zener diode (twice), inductance, parallel resistors |
+| Programming / OOP | 4 | 10% | C/C++ output with pointers and if-else, encapsulation, operator overloading |
+| Security | 4 | 10% | Digital signature uses RSA (twice), email security (TLS, AES/RSA/SHA) |
+| Digital logic | 2 | 5% | Universal gate, 2's complement of 67 |
+| Networking | 2 | 5% | SFTP, /24 for 254 hosts |
+| Operating System | 2 | 5% | I/O → waiting state, priority-scheduling average TAT |
+| Software Engineering | 2 | 5% | Waterfall drawback, integration testing |
+| Web | 2 | 5% | PHP is not a web server, HTTP 500 |
+| Cloud / containers | 1 | 3% | Docker and Docker Hub |
+
+The non-ICT part had GK (Suez Canal, Nobel Peace Prize 2024, Strasbourg, first ODI World Cup captain, highest peak) and math/IQ (pipes, salary percentages, ages, direction distance, 8-ball weighing).
+
+### 7.2 BB AD (ICT) 2025 written paper
+
+| Area | Question (summarised) | Now covered in |
+|---|---|---|
+| Data structures | Build a min-heap from 56, 33, 48, 29, 99, 12, 344 | `DSA_Written` Q22 |
+| Programming | Program to print the common elements of two arrays and their count | `PF_Written` Q13 |
+| Digital logic | Truth table of AB·(A + B)·C | `CFA_Written` Q14 |
+| Operating system | Banker's algorithm with 4 resource types (need matrix, safe sequence) | `OS_Written` Q15 |
+| Networking | Email scenario: application/transport protocols + diagram | `Networking_Written` Q35 |
+| DBMS | Decompose a branch/account schema, find PK/FK and the normal form | `DBMS_Written` Q16 |
+| Networking | Dhaka–Rangpur latency (propagation + transmission + device delay) | `Networking_Written` Q36 |
+| Data centre | Firewall/DMZ diagram for BB's mail, DNS and web servers | `Cloud_Written` Q12 |
+| Short note | AI and ML to mitigate cyber-attacks on banking | `Security_Written` Q16 |
+| Non-ICT | Definite integral, a probability problem, Bangla→English translation | `Math_MCQ` (previous-exam section) |
+
+The BB **Assistant Programmer 2023** written paper had the same flavour: hashing with linear probing, Diffie-Hellman MITM, CIA vs threats, an LCM program, overloading/overriding/hiding, adjacency matrix, an SQL count query, the OSI layer for end-to-end encryption, a UML class diagram, and a short note on technology in financial services. All are now answered in the written banks.
+
+### 7.3 49th BCS Computer Science 2025 (MCQ 101–200)
+
+| Topic | Questions | Topic | Questions |
+|---|---|---|---|
+| Computer architecture & digital logic | 17 | Programming (C, OOP) | 9 |
+| Data Structures & Algorithms | 16 | AI/ML | 5 |
+| DBMS | 11 | Software Engineering | 4 |
+| Networking (incl. web/TLS) | 11 | Discrete maths | 4 |
+| Operating System | 10 | Numerical methods | 4 |
+| Data communication | 3 | Compiler design | 3 |
+| Automata | 2 | Storage (SSD) | 1 |
+
+Discrete maths and numerical methods are outside the BB circular; they sit in the Automata (extra) bank only.
+
+### 7.4 What this means for your preparation
+
+1. **DSA and DBMS are the safest marks:** about a third of the 2025 technical MCQs, and two written questions. Keep them at the top with Networking.
+2. **Do the new Basic Electronics section** (`DigitalLogic_MCQ` B8, `CFA_Written` Q15). It was 15% of the 2025 technical MCQs and the repo had nothing on it before.
+3. **The written paper is problem-solving plus diagrams:** heap/tree building, Banker's, normalisation with keys, delay numericals, protocol diagrams, firewall/DMZ diagrams and one short program. Practise drawing quickly and showing every step.
+4. **Expect one banking short note** (AI/ML for cyber security, technology in financial services, CBDC). Fintech, CBDC and Big Data are new in circular 95/2026, so `Fintech_Written` and `EmergingTech_Written` now give model answers for them.
+5. **Recurring MCQ ideas across papers:** heap for priority queue, ACID, DDL/DML, digital signature with RSA, subnetting (/20 = 4096; 254 hosts = /24), C macro and pointer outputs, SJF/priority scheduling numericals, universal gates, 2's complement.
+6. **Numbers in the "Previous-Exam Questions" sections** were recomputed; where a source's key was wrong (e.g. the `if (x == 2)` output and an inconsistent adjacency matrix), the corrected answer is used.

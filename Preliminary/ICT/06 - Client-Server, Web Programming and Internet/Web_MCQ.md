@@ -5,7 +5,7 @@
 >
 > **How to use:** Part A is the core bank carried over from the topic notes; Part B is a newer practice set. Attempt each question before reading its green **Answer** box. Marking: +1 per correct answer, −0.25 per wrong answer.
 >
-> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem
+> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem  |  📜 = asked in a previous exam (source in brackets after the question)
 
 ---
 
@@ -25,6 +25,7 @@
   - [B4. JavaScript](#b4-javascript)
   - [B5. HTTP, REST and APIs](#b5-http-rest-and-apis)
   - [B6. Server-side Programming, State and Authentication](#b6-server-side-programming-state-and-authentication)
+  - [B7. Previous-Exam Questions](#b7-previous-exam-questions)
 
 ---
 
@@ -1707,4 +1708,52 @@ console.log(3);
 <details><summary>Answer</summary>
 
 **(a) 4 KB:** `localStorage` offers about 5–10 MB per origin and is never sent to the server automatically.
+</details>
+
+## B7. Previous-Exam Questions
+
+Questions from the **BB AD (ICT) 2025** and **49th BCS Computer Science (2025)** papers. Already in this bank: HTTP 500 vs 502 vs 504 (Q119).
+
+**149.** ⭐ 📜 Which is **not** a web server? *(BB AD ICT 2025)*
+- (a) Apache Tomcat
+- (b) PHP
+- (c) Jetty
+- (d) Tornado
+
+<details><summary>Answer</summary>
+
+**(b) PHP:** PHP is a server-side scripting language run by a web server. Tomcat and Jetty are Java servers; Tornado is a Python web server.
+</details>
+
+**150.** ⭐ 📜 HTTP status code **500** means: *(BB AD ICT 2025)*
+- (a) Bad Request
+- (b) Unauthorized
+- (c) Internal Server Error
+- (d) Not Found
+
+<details><summary>Answer</summary>
+
+**(c) Internal Server Error:** 5xx = server error; 500 is a generic unhandled server failure. 400 = Bad Request, 401 = Unauthorized, 404 = Not Found.
+</details>
+
+**151.** 📜 ______ is used to store web pages and addresses for faster future use. *(49th BCS CS 2025)*
+- (a) Routing
+- (b) DNS resolution
+- (c) Caching
+- (d) ARP resolution
+
+<details><summary>Answer</summary>
+
+**(c) Caching:** Caching keeps copies of fetched content (and DNS answers) so later requests are served faster.
+</details>
+
+**152.** ⭐ 📜 Which protocol is used together with HTTP in HTTPS? *(49th BCS CS 2025)*
+- (a) SHA
+- (b) SSH
+- (c) TLS
+- (d) VPN
+
+<details><summary>Answer</summary>
+
+**(c) TLS:** HTTPS = HTTP over TLS (formerly SSL), on port 443.
 </details>

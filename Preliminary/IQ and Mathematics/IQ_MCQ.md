@@ -5,7 +5,7 @@
 >
 > **How to use:** Attempt each question before reading its green **Answer** box. Marking: +1 per correct answer, −0.25 per wrong answer.
 >
-> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem
+> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem  |  📜 = asked in a previous exam (source in brackets after the question)
 
 ---
 
@@ -21,6 +21,7 @@
   - [A7. Ranking, Order and Arrangement](#a7-ranking-order-and-arrangement)
   - [A8. Clock and Calendar](#a8-clock-and-calendar)
   - [A9. Syllogism, Logic and Puzzles](#a9-syllogism-logic-and-puzzles)
+  - [A10. Previous-Exam Questions](#a10-previous-exam-questions)
 
 ---
 
@@ -1010,4 +1011,30 @@
 <details><summary>Answer</summary>
 
 **(b) Mothers inside Women, with Doctors overlapping both:** All mothers are women, and some doctors are women or mothers while others are not.
+</details>
+
+## A10. Previous-Exam Questions
+
+Mental-ability questions from the **BB AD (ICT) 2025** paper.
+
+**89.** ⭐ 🧮 📜 A man walks 5 m north, then 3 m east, then 2 m south. How far is he from the start? *(BB AD ICT 2025)*
+- (a) 4.24 m
+- (b) 5.24 m
+- (c) 3.24 m
+- (d) 4 m
+
+<details><summary>Answer</summary>
+
+**(a) 4.24 m:** Net: 3 m north and 3 m east → √(3² + 3²) = √18 ≈ 4.24 m (north-east).
+</details>
+
+**90.** ⭐ 🧮 📜 Of 8 identical-looking balls, one is heavier. Minimum weighings on a balance to guarantee finding it: *(BB AD ICT 2025)*
+- (a) 2
+- (b) 3
+- (c) 1
+- (d) 4
+
+<details><summary>Answer</summary>
+
+**(a) 2:** Weigh 3 vs 3: if balanced, weigh the remaining 2 against each other; if not, weigh 1 vs 1 from the heavier 3. Each weighing has 3 outcomes, and 3² = 9 ≥ 8.
 </details>

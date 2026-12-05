@@ -5,7 +5,7 @@
 >
 > **How to use:** Part A is the core bank carried over from the topic notes; Part B is a newer practice set. Attempt each question before reading its green **Answer** box. Marking: +1 per correct answer, −0.25 per wrong answer.
 >
-> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem
+> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem  |  📜 = asked in a previous exam (source in brackets after the question)
 
 ---
 
@@ -24,6 +24,7 @@
   - [B4. Design, Modularity and UML](#b4-design-modularity-and-uml)
   - [B5. Testing and Quality](#b5-testing-and-quality)
   - [B6. Project Management, Estimation, Maintenance and Patterns](#b6-project-management-estimation-maintenance-and-patterns)
+  - [B7. Previous-Exam Questions](#b7-previous-exam-questions)
 
 ---
 
@@ -1615,4 +1616,85 @@
 <details><summary>Answer</summary>
 
 **(b) The future rework cost of choosing a quick, sub-optimal solution now:** Like financial debt, it gathers "interest": each later change becomes harder until the debt is repaid by refactoring.
+</details>
+
+## B7. Previous-Exam Questions
+
+Questions from the **BB AD (ICT) 2025**, **BB Assistant Programmer 2023** and **49th BCS Computer Science (2025)** papers. Past-exam ideas already in this bank: who owns the Product Backlog (Q11), top-down/bottom-up integration (Q33, Q107).
+
+**143.** 📜 In Agile, the **backlog** is the list of: *(49th BCS CS 2025)*
+- (a) Completed tasks
+- (b) Pending bugs only
+- (c) Features and tasks still to be developed
+- (d) Rejected requirements
+
+<details><summary>Answer</summary>
+
+**(c) Features and tasks still to be developed:** The product backlog is the ordered list of features, enhancements, fixes and tasks to be built.
+</details>
+
+**144.** ⭐ 📜 ______ testing is performed without knowledge of the internal implementation. *(49th BCS CS 2025)*
+- (a) White-box
+- (b) Black-box
+- (c) Unit
+- (d) Integration
+
+<details><summary>Answer</summary>
+
+**(b) Black-box:** Black-box testing checks behaviour against the specification (inputs and outputs) only.
+</details>
+
+**145.** 📜 In Agile, software is delivered: *(49th BCS CS 2025)*
+- (a) At the end of the project
+- (b) In small, incremental iterations
+- (c) After complete documentation
+- (d) Only when all features are done
+
+<details><summary>Answer</summary>
+
+**(b) In small, incremental iterations:** Agile delivers working software frequently in short sprints, each adding an increment.
+</details>
+
+**146.** ⭐ 📜 **Adaptive** maintenance is required when: *(49th BCS CS 2025)*
+- (a) Errors are found
+- (b) User requirements are stable
+- (c) Documentation is missing
+- (d) The environment (OS, hardware, regulations) changes
+
+<details><summary>Answer</summary>
+
+**(d) The environment (OS, hardware, regulations) changes:** Adaptive = adapt to a changed environment. Fixing bugs is corrective; adding features is perfective; refactoring is preventive.
+</details>
+
+**147.** ⭐ 📜 The major drawback of the **Waterfall** model is that it: *(BB AD ICT 2025)*
+- (a) Is difficult to manage
+- (b) Needs too many resources
+- (c) Is inflexible and unsuitable for changing requirements
+- (d) Lacks documentation
+
+<details><summary>Answer</summary>
+
+**(c) Is inflexible and unsuitable for changing requirements:** Each phase is frozen before the next starts, so late requirement changes are costly; working software appears only at the end.
+</details>
+
+**148.** ⭐ 📜 Integration testing tests the ______ between two software units or modules. *(BB AD ICT 2025)*
+- (a) Performance
+- (b) Interface
+- (c) Functionality
+- (d) Security
+
+<details><summary>Answer</summary>
+
+**(b) Interface:** Integration testing checks that modules exchange data and calls correctly through their interfaces.
+</details>
+
+**149.** 📜 The design notation that shows the **hierarchical** structure of modules (which module calls which) is a: *(BB Asst. Programmer 2023)*
+- (a) Structure chart
+- (b) DFD
+- (c) ERD
+- (d) Use-case diagram
+
+<details><summary>Answer</summary>
+
+**(a) Structure chart:** A structure chart shows the module hierarchy and calls in structured design. A DFD shows data flow, an ERD shows data relationships.
 </details>

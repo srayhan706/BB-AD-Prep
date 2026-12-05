@@ -5,7 +5,7 @@
 >
 > **How to use:** Part A is the core bank carried over from the topic notes; Part B is a newer practice set. Attempt each question before reading its green **Answer** box. Marking: +1 per correct answer, −0.25 per wrong answer.
 >
-> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem
+> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem  |  📜 = asked in a previous exam (source in brackets after the question)
 
 ---
 
@@ -33,6 +33,7 @@
   - [B5. Transport Layer](#b5-transport-layer)
   - [B6. Application Layer and Services](#b6-application-layer-and-services)
   - [B7. Network Tools and Modern Networking](#b7-network-tools-and-modern-networking)
+  - [B8. Previous-Exam Questions](#b8-previous-exam-questions)
 
 ---
 
@@ -2574,4 +2575,151 @@ Mnemonic (bottom → top): **"Please Do Not Throw Sausage Pizza Away"**
 <details><summary>Answer</summary>
 
 **(b) Lightweight publish/subscribe messaging protocol (usually over TCP 1883, or 8883 with TLS) using a broker:** CoAP is a lighter alternative over UDP for constrained devices.
+</details>
+
+## B8. Previous-Exam Questions
+
+Questions from the **BB AD (ICT) 2025**, **BB Assistant Programmer 2023** and **49th BCS Computer Science (2025)** papers. Already in this bank: SMTP sends and POP3/IMAP retrieve email (Q90), addresses in a /20 block (Q116), the layer that performs routing (Q141), SFTP vs FTPS (Q212).
+
+**224.** 📜 Which statement about a VLAN is **false**? *(49th BCS CS 2025)*
+- (a) It logically separates Layer-2 traffic
+- (b) It improves security
+- (c) A VLAN tag identifies its traffic
+- (d) It increases network-management complexity
+
+<details><summary>Answer</summary>
+
+**(d) It increases network-management complexity:** VLANs simplify management: hosts can be regrouped without rewiring. The 802.1Q tag carries the VLAN ID.
+</details>
+
+**225.** ⭐ 🧮 📜 A router sends at 1 Gbps. Ten 1,200-byte packets arrive together. The queuing delay of the **10th** packet is: *(49th BCS CS 2025)*
+- (a) 96 µs
+- (b) 86.4 µs
+- (c) 115.2 µs
+- (d) 120 µs
+
+<details><summary>Answer</summary>
+
+**(b) 86.4 µs:** One packet takes 1200 × 8 / 10⁹ = 9.6 µs to transmit; the 10th waits for 9 others: 9 × 9.6 = 86.4 µs.
+</details>
+
+**226.** 📜 ______ works at the network layer and connects different networks. *(49th BCS CS 2025)*
+- (a) Hub
+- (b) Switch
+- (c) Router
+- (d) Repeater
+
+<details><summary>Answer</summary>
+
+**(c) Router:** Routers forward packets between networks using IP addresses. Hubs/repeaters are Layer 1; switches Layer 2.
+</details>
+
+**227.** 🧮 📜 The address block 192.168.16.0/20 contains how many IP addresses? *(49th BCS CS 2025; also BB Asst. Programmer 2023)*
+- (a) 1024
+- (b) 4096
+- (c) 2048
+- (d) 65536
+
+<details><summary>Answer</summary>
+
+**(b) 4096:** 32 − 20 = 12 host bits → 2¹² = 4096 addresses (4094 usable hosts). The 2023 paper asked the same for 200.10.10.10/20.
+</details>
+
+**228.** 📜 Which TCP/IP layer is responsible for **port** numbers? *(49th BCS CS 2025)*
+- (a) Application
+- (b) Internet
+- (c) Transport
+- (d) Network access
+
+<details><summary>Answer</summary>
+
+**(c) Transport:** TCP and UDP use ports to deliver data to the right process.
+</details>
+
+**229.** 📜 Which OSI layer establishes, manages and terminates sessions between applications? *(49th BCS CS 2025)*
+- (a) Transport
+- (b) Network
+- (c) Session
+- (d) Data link
+
+<details><summary>Answer</summary>
+
+**(c) Session:** Layer 5 handles dialog control and synchronisation checkpoints.
+</details>
+
+**230.** 📜 The primary function of the OSI **data link** layer is: *(49th BCS CS 2025)*
+- (a) Packet routing
+- (b) Framing and error detection/correction on a link
+- (c) End-to-end delivery
+- (d) Data encryption
+
+<details><summary>Answer</summary>
+
+**(b) Framing and error detection/correction on a link:** It frames packets, uses MAC addresses and detects errors (CRC) hop by hop. Routing is Layer 3; end-to-end delivery is Layer 4.
+</details>
+
+**231.** 📜 UDP is a ______ protocol. *(49th BCS CS 2025)*
+- (a) Connectionless
+- (b) Connection-oriented
+- (c) Application-layer
+- (d) Network-access-layer
+
+<details><summary>Answer</summary>
+
+**(a) Connectionless:** UDP has no handshake, acknowledgement or ordering; TCP is connection-oriented.
+</details>
+
+**232.** ⭐ 📜 Which protocol is mainly used to transfer files **securely** over the Internet? *(BB AD ICT 2025)*
+- (a) FTP
+- (b) HTTP
+- (c) SFTP
+- (d) SMTP
+
+<details><summary>Answer</summary>
+
+**(c) SFTP:** SFTP runs over SSH (port 22) and encrypts both credentials and data. Plain FTP sends passwords in clear text.
+</details>
+
+**233.** ⭐ 🧮 📜 Network 192.168.3.0 needs 254 usable hosts. The prefix and mask are: *(BB AD ICT 2025)*
+- (a) /24 and 255.255.255.0
+- (b) /25 and 255.255.255.128
+- (c) /26 and 255.255.255.192
+- (d) /23 and 255.255.254.0
+
+<details><summary>Answer</summary>
+
+**(a) /24 and 255.255.255.0:** 2ʰ − 2 ≥ 254 → h = 8 host bits → /24 (255.255.255.0) gives exactly 254 usable hosts.
+</details>
+
+**234.** 🧮 📜 Which subnet mask suits a network of **200 hosts**? *(BB Asst. Programmer 2023)*
+- (a) 255.255.0.200
+- (b) 255.255.255.0
+- (c) 255.0.0.0
+- (d) 255.255.200.0
+
+<details><summary>Answer</summary>
+
+**(b) 255.255.255.0:** 200 hosts need 8 host bits (254 usable) → /24. 255.255.0.200 and 255.255.200.0 are not valid masks.
+</details>
+
+**235.** 📜 Carrying IPv6 packets inside IPv4 packets (or the reverse) to cross a network of the other version is called: *(BB Asst. Programmer 2023)*
+- (a) Tunnelling
+- (b) Hashing
+- (c) NAT
+- (d) Traversing
+
+<details><summary>Answer</summary>
+
+**(a) Tunnelling:** Tunnelling (6to4, Teredo) is one of the three IPv4/IPv6 transition methods, with dual stack and translation.
+</details>
+
+**236.** ⭐ 📜 An email is sent from a mail application. Which protocols work at the application and transport layers? *(BB AD ICT 2025 written)*
+- (a) HTTP and UDP
+- (b) SMTP and TCP
+- (c) POP3 and UDP
+- (d) SNMP and TCP
+
+<details><summary>Answer</summary>
+
+**(b) SMTP and TCP:** SMTP (port 25/587) runs over TCP. The receiver later fetches mail with POP3 or IMAP, also over TCP.
 </details>

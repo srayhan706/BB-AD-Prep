@@ -5,7 +5,7 @@
 >
 > **How to use:** Written-exam bank: Part B has full model answers, Part C is the night-before cheat sheet. This topic's MCQs (old Part A) now live in `Preliminary/ICT/10 - Operating System/OS_MCQ.md`.
 >
-> ⭐ = very frequently asked  |  🧮 = numerical / trace problem (written exam favourite)
+> ⭐ = very frequently asked  |  🧮 = numerical / trace problem (written exam favourite)  |  📜 = asked in a previous exam (source in brackets)
 
 ---
 
@@ -391,6 +391,53 @@ If all five pick up their left chopstick simultaneously → circular wait → **
 | Cause | Fixed-size allocation larger than request | Variable-size allocation leaving scattered holes |
 | Occurs in | Paging, fixed partitioning | Segmentation, variable partitioning |
 | Solution | Smaller / variable blocks, best-fit block sizes | Compaction, paging, segmentation with paging |
+
+---
+
+### Q15. ⭐⭐⭐ 🧮 📜 Banker's algorithm with four resource types. Total instances: A = 3, B = 14, C = 12, D = 12. (a) Find the Need matrix. (b) Is the system safe? Give the safe sequence. (c) Can P1's request (0, 4, 2, 0) be granted? *(BB AD ICT 2025 written)*
+
+| Process | Allocation A B C D | Max A B C D |
+|---|---|---|
+| P0 | 0 0 1 2 | 0 0 1 2 |
+| P1 | 1 0 0 0 | 1 7 5 0 |
+| P2 | 1 3 5 4 | 2 3 5 6 |
+| P3 | 0 6 3 2 | 0 6 5 2 |
+| P4 | 0 0 1 4 | 0 6 5 6 |
+
+**Available = Total − ΣAllocation** = (3, 14, 12, 12) − (2, 9, 10, 12) = **(1, 5, 2, 0)**
+
+**(a) Need = Max − Allocation**
+
+| Process | Need A B C D |
+|---|---|
+| P0 | 0 0 0 0 |
+| P1 | 0 7 5 0 |
+| P2 | 1 0 0 2 |
+| P3 | 0 0 2 0 |
+| P4 | 0 6 4 2 |
+
+**(b) Safety algorithm.** Work = Available; repeatedly pick an unfinished process with Need ≤ Work, then Work = Work + its Allocation.
+
+| Pass | Process | Need ≤ Work? | Work after it finishes |
+|---|---|---|---|
+| | | | Start: (1, 5, 2, 0) |
+| 1 | P0 | (0,0,0,0) ≤ (1,5,2,0) ✓ | (1, 5, 3, 2) |
+| 1 | P1 | (0,7,5,0) ≤ (1,5,3,2)? ✗ (B: 7 > 5), skip for now | – |
+| 1 | P2 | (1,0,0,2) ≤ (1,5,3,2) ✓ | (2, 8, 8, 6) |
+| 1 | P3 | (0,0,2,0) ≤ (2,8,8,6) ✓ | (2, 14, 11, 8) |
+| 1 | P4 | (0,6,4,2) ≤ (2,14,11,8) ✓ | (2, 14, 12, 12) |
+| 2 | P1 | (0,7,5,0) ≤ (2,14,12,12) ✓ | (3, 14, 12, 12) = total ✓ |
+
+**The system is in a safe state.** Safe sequence: **⟨P0, P2, P3, P4, P1⟩** (others exist, e.g. ⟨P0, P2, P1, P3, P4⟩). Final Work equals the total, which confirms the arithmetic.
+
+**(c) Request of P1 = (0, 4, 2, 0).**\
+Check 1: Request ≤ Need(P1) = (0, 7, 5, 0) ✓\
+Check 2: Request ≤ Available = (1, 5, 2, 0) ✓\
+Pretend to grant: Available = (1, 1, 0, 0); Allocation(P1) = (1, 4, 2, 0); Need(P1) = (0, 3, 3, 0).\
+Safety check: P0 → (1, 1, 1, 2) · P2 → (2, 4, 6, 6) · P3 → (2, 10, 9, 8) · P4 → (2, 10, 10, 12) · P1 → (3, 14, 12, 12) ✓\
+The new state is safe, so **the request can be granted immediately**.
+
+(Computed and checked with a program.)
 
 ---
 

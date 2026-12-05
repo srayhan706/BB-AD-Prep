@@ -5,7 +5,7 @@
 >
 > **How to use:** Part A is the core bank carried over from the topic notes; Part B is a newer practice set. Attempt each question before reading its green **Answer** box. Marking: +1 per correct answer, −0.25 per wrong answer.
 >
-> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem
+> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem  |  📜 = asked in a previous exam (source in brackets after the question)
 
 ---
 
@@ -32,6 +32,8 @@
   - [B5. Sequential Circuits](#b5-sequential-circuits)
   - [B6. CPU, Memory, I/O and Performance](#b6-cpu-memory-io-and-performance)
   - [B7. 8085 and 8086 Microprocessors](#b7-8085-and-8086-microprocessors)
+  - [B8. Basic Electronics](#b8-basic-electronics)
+  - [B9. Previous-Exam Questions](#b9-previous-exam-questions)
 
 ---
 
@@ -2354,4 +2356,320 @@
 <details><summary>Answer</summary>
 
 **(c) Divide error:** Type 1 = single-step (trap flag), type 2 = NMI, type 3 = breakpoint (`INT 3`), type 4 = overflow (`INTO`).
+</details>
+
+## B8. Basic Electronics
+
+The **BB AD (ICT) 2025** paper had four basic-electronics MCQs (rectifier, Zener diode, inductance, resistors in parallel), which this bank did not cover before. These questions cover the basics that question setters draw on: Ohm's law, series/parallel circuits, diodes, transistors and passive components.
+
+**208.** ⭐ 📜 What does a **rectifier** do? *(BB AD ICT 2025)*
+- (a) Converts DC to AC
+- (b) Converts AC to DC
+- (c) Stores electrical energy
+- (d) Increases voltage
+
+<details><summary>Answer</summary>
+
+**(b) Converts AC to DC:** A rectifier (diodes) converts alternating current to direct current. An inverter does the reverse; a transformer changes AC voltage levels.
+</details>
+
+**209.** ⭐ 🧮 📜 Resistors of 10 Ω, 20 Ω and 30 Ω are connected in **parallel** across 60 V. The total current drawn is: *(BB AD ICT 2025)*
+- (a) 8 A
+- (b) 9 A
+- (c) 11 A
+- (d) 12 A
+
+<details><summary>Answer</summary>
+
+**(c) 11 A:** Each branch has the full 60 V: I = 60/10 + 60/20 + 60/30 = 6 + 3 + 2 = 11 A. (Equivalently R_eq = 60/11 Ω.)
+</details>
+
+**210.** 🧮 Resistors of 10 Ω, 20 Ω and 30 Ω in **series** across 60 V. The current is: *(modelled on BB AD ICT 2025)*
+- (a) 1 A
+- (b) 2 A
+- (c) 3 A
+- (d) 11 A
+
+<details><summary>Answer</summary>
+
+**(a) 1 A:** Series: R = 10 + 20 + 30 = 60 Ω, so I = V/R = 60/60 = 1 A. The same current flows through every series resistor.
+</details>
+
+**211.** 📜 The inductance of a coil depends on: *(BB AD ICT 2025)*
+- (a) Number of turns
+- (b) Permeability of the core material
+- (c) Cross-sectional area of the coil
+- (d) All of the above
+
+<details><summary>Answer</summary>
+
+**(d) All of the above:** L = μN²A/l: it grows with turns squared, core permeability and area, and falls with coil length.
+</details>
+
+**212.** ⭐ 📜 A **Zener diode** is mainly used as a: *(BB AD ICT 2025)*
+- (a) Rectifier
+- (b) Voltage regulator
+- (c) Amplifier
+- (d) Oscillator
+
+<details><summary>Answer</summary>
+
+**(b) Voltage regulator:** Operated in reverse breakdown, it keeps a nearly constant voltage across a load (voltage reference/regulator).
+</details>
+
+**213.** 📜 A Zener diode normally works in the: *(BB AD ICT 2025)*
+- (a) Forward-bias region only
+- (b) Reverse-breakdown region
+- (c) Cut-off region only
+- (d) Saturation region of a transistor
+
+<details><summary>Answer</summary>
+
+**(b) Reverse-breakdown region:** It is designed to break down safely at a set reverse voltage (the Zener voltage). Because it conducts both forward and in reverse breakdown, the 2025 paper also called it a **bidirectional** conducting device.
+</details>
+
+**214.** An ordinary p-n junction diode conducts when it is: *(modelled on BB AD ICT 2025)*
+- (a) Forward biased
+- (b) Reverse biased
+- (c) Unbiased
+- (d) Either way equally
+
+<details><summary>Answer</summary>
+
+**(a) Forward biased:** Forward bias (p to +, n to −) lowers the barrier, so current flows. Reverse bias blocks current until breakdown.
+</details>
+
+**215.** A **capacitor** stores energy in a(n): *(modelled on BB AD ICT 2025)*
+- (a) Magnetic field
+- (b) Electric field
+- (c) Chemical form
+- (d) Mechanical form
+
+<details><summary>Answer</summary>
+
+**(b) Electric field:** A capacitor stores energy E = ½CV² in the electric field between its plates. An inductor stores energy in a magnetic field (½LI²).
+</details>
+
+**216.** Ohm's law states that, at constant temperature: *(modelled on BB AD ICT 2025)*
+- (a) V = I/R
+- (b) V = IR
+- (c) V = I²R
+- (d) P = V/I
+
+<details><summary>Answer</summary>
+
+**(b) V = IR:** Voltage is current times resistance. Power P = VI = I²R = V²/R.
+</details>
+
+**217.** 🧮 A 100 Ω resistor carries 2 A. The power it dissipates is: *(modelled on BB AD ICT 2025)*
+- (a) 50 W
+- (b) 200 W
+- (c) 400 W
+- (d) 20 W
+
+<details><summary>Answer</summary>
+
+**(c) 400 W:** P = I²R = 2² × 100 = 400 W.
+</details>
+
+**218.** A **transformer** works on: *(modelled on BB AD ICT 2025)*
+- (a) DC only
+- (b) AC only, by mutual induction
+- (c) Both AC and DC equally
+- (d) Electrostatic induction
+
+<details><summary>Answer</summary>
+
+**(b) AC only, by mutual induction:** A changing current in the primary coil induces a voltage in the secondary (mutual induction); steady DC produces no change, so no output.
+</details>
+
+**219.** A **transistor** (BJT) has three terminals named: *(modelled on BB AD ICT 2025)*
+- (a) Anode, cathode, gate
+- (b) Emitter, base, collector
+- (c) Source, gate, drain
+- (d) Input, output, ground
+
+<details><summary>Answer</summary>
+
+**(b) Emitter, base, collector:** A BJT has emitter, base and collector; source, gate and drain belong to a FET (MOSFET). Transistors act as switches (digital logic) or amplifiers.
+</details>
+
+**220.** A device that converts **DC to AC** (as in a UPS) is a(n): *(modelled on BB AD ICT 2025)*
+- (a) Rectifier
+- (b) Inverter
+- (c) Transformer
+- (d) Regulator
+
+<details><summary>Answer</summary>
+
+**(b) Inverter:** An inverter turns battery DC into AC for the load. A UPS uses a rectifier to charge batteries and an inverter to supply AC.
+</details>
+
+**221.** Semiconductor materials commonly used in electronics are: *(modelled on BB AD ICT 2025)*
+- (a) Copper and aluminium
+- (b) Silicon and germanium
+- (c) Glass and mica
+- (d) Iron and nickel
+
+<details><summary>Answer</summary>
+
+**(b) Silicon and germanium:** Silicon (most common) and germanium are semiconductors; doping them with impurities makes n-type and p-type material.
+</details>
+
+## B9. Previous-Exam Questions
+
+Questions from the **BB AD (ICT) 2025** papers and the **49th BCS Computer Science (2025)** paper. Already covered in this bank: universal gates (Q18), PC holds the next instruction address (Q27), 8086 data/address bus (Q61), 8085 bit width (Q53), latch vs flip-flop (Q159), combinational-circuit output (Q85), half-adder outputs (Q89), NAND gates for an OR gate (Q137).
+
+**222.** ⭐ 🧮 📜 Cache hit rate 80%, cache access 5 ns, main-memory access 50 ns. With hierarchical access (a miss checks the cache first), the effective access time is: *(49th BCS CS 2025)*
+- (a) 15 ns
+- (b) 45 ns
+- (c) 50 ns
+- (d) 55 ns
+
+<details><summary>Answer</summary>
+
+**(a) 15 ns:** EAT = 0.8 × 5 + 0.2 × (5 + 50) = 4 + 11 = 15 ns.
+</details>
+
+**223.** 📜 **Hyper-threading** (simultaneous multithreading): *(49th BCS CS 2025)*
+- (a) Creates multiple physical cores
+- (b) Lets a single physical core run multiple threads at once
+- (c) Reduces cache size
+- (d) Applies only to GPUs
+
+<details><summary>Answer</summary>
+
+**(b) Lets a single physical core run multiple threads at once:** The core duplicates its architectural state, so the OS sees two logical processors that share the execution units.
+</details>
+
+**224.** ⭐ 📜 **Direct Memory Access (DMA)** allows: *(49th BCS CS 2025)*
+- (a) The CPU to keep executing while an I/O device transfers data directly to memory
+- (b) Only CPU-controlled data transfer
+- (c) Memory to execute instructions independently
+- (d) Fewer cache hits
+
+<details><summary>Answer</summary>
+
+**(a) The CPU to keep executing while an I/O device transfers data directly to memory:** A DMA controller moves whole blocks between the device and memory and interrupts the CPU once at the end.
+</details>
+
+**225.** 📜 Which is **not** an addressing mode? *(49th BCS CS 2025)*
+- (a) Immediate
+- (b) Direct
+- (c) Indirect
+- (d) Sequential
+
+<details><summary>Answer</summary>
+
+**(d) Sequential:** Common modes are immediate, direct, indirect, register, register-indirect, indexed and relative. "Sequential" is not one.
+</details>
+
+**226.** 📜 The 8086 microprocessor has a ______-bit address bus. *(49th BCS CS 2025)*
+- (a) 8
+- (b) 16
+- (c) 20
+- (d) 32
+
+<details><summary>Answer</summary>
+
+**(c) 20:** 20 address lines → 2²⁰ = 1 MB of memory; its data bus is 16 bits.
+</details>
+
+**227.** 📜 Interrupt-driven I/O is preferred over polling because it: *(49th BCS CS 2025)*
+- (a) Reduces wasted CPU time
+- (b) Is slower
+- (c) Uses more memory
+- (d) Needs fewer devices
+
+<details><summary>Answer</summary>
+
+**(a) Reduces wasted CPU time:** With polling the CPU keeps checking the device status; with interrupts it does useful work until the device signals that it is ready.
+</details>
+
+**228.** 🧮 📜 A 16-bit address bus can address at most: *(49th BCS CS 2025)*
+- (a) 16 KB
+- (b) 32 KB
+- (c) 64 KB
+- (d) 128 KB
+
+<details><summary>Answer</summary>
+
+**(c) 64 KB:** 2¹⁶ = 65,536 byte locations = 64 KB (as in the 8085).
+</details>
+
+**229.** 📜 The **stack pointer (SP)** register: *(49th BCS CS 2025)*
+- (a) Points to the first instruction
+- (b) Points to the top of the stack
+- (c) Holds the base address of memory
+- (d) Holds an I/O port address
+
+<details><summary>Answer</summary>
+
+**(b) Points to the top of the stack:** SP changes on PUSH, POP, CALL and RET; it always points to the current top of the stack.
+</details>
+
+**230.** ⭐ 🧮 📜 (1111011011)₂ in hexadecimal is: *(49th BCS CS 2025)*
+- (a) 3BD
+- (b) 3DB
+- (c) 3CB
+- (d) 3DA
+
+<details><summary>Answer</summary>
+
+**(b) 3DB:** Group 4 bits from the right: 11 | 1101 | 1011 = 3 | D | B.
+</details>
+
+**231.** 📜 The **principle of locality** mainly helps to: *(49th BCS CS 2025)*
+- (a) Reduce CPU clock cycles
+- (b) Improve cache performance
+- (c) Increase instruction length
+- (d) Reduce I/O latency
+
+<details><summary>Answer</summary>
+
+**(b) Improve cache performance:** Programs reuse recent data (temporal locality) and nearby addresses (spatial locality), so small caches achieve high hit rates.
+</details>
+
+**232.** 🧮 📜 Simplify F = Y′(X + X′Y). *(49th BCS CS 2025)*
+- (a) X′Y
+- (b) XY′
+- (c) XY
+- (d) X′Y′
+
+<details><summary>Answer</summary>
+
+**(b) XY′:** F = XY′ + X′YY′ = XY′ + 0 = XY′ (since Y·Y′ = 0).
+</details>
+
+**233.** ⭐ 🧮 📜 The 2's complement (8-bit) of (67)₁₀ is: *(BB AD ICT 2025)*
+- (a) 10111101
+- (b) 1000011
+- (c) 10111100
+- (d) 11000011
+
+<details><summary>Answer</summary>
+
+**(a) 10111101:** 67 = 01000011; invert → 10111100; add 1 → 10111101 (which represents −67).
+</details>
+
+**234.** 🧮 📜 The 8-bit 2's complement of (65)₁₆ is: *(BB AD ICT 2025)*
+- (a) 10011011
+- (b) 10011010
+- (c) 01100101
+- (d) 10111111
+
+<details><summary>Answer</summary>
+
+**(a) 10011011:** (65)₁₆ = 0110 0101; invert → 1001 1010; add 1 → **1001 1011** (9B₁₆). Note (65)₁₆ = 101₁₀, not 65₁₀.
+</details>
+
+**235.** 🧮 📜 The Boolean function F = AB·(A + B)·C simplifies to: *(BB AD ICT 2025 written)*
+- (a) ABC
+- (b) A + B + C
+- (c) AB + C
+- (d) C
+
+<details><summary>Answer</summary>
+
+**(a) ABC:** AB(A + B) = AAB + ABB = AB + AB = AB (absorption), so F = ABC: 1 only when A = B = C = 1. The 2025 written paper asked for its truth table.
 </details>

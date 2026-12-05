@@ -5,7 +5,7 @@
 >
 > **How to use:** Written-exam bank: Part B has full model answers, Part C is the night-before cheat sheet. This topic's MCQs (old Part A) now live in `Preliminary/ICT/09 - Computer Networking/Networking_MCQ.md`.
 >
-> ⭐ = very frequently asked  |  🧮 = numerical problem (written exam favourite)
+> ⭐ = very frequently asked  |  🧮 = numerical problem (written exam favourite)  |  📜 = asked in a previous exam (source in brackets)
 
 ---
 
@@ -664,6 +664,66 @@ A **VLAN** groups switch ports into separate logical broadcast domains, regardle
 | 802.11ax (Wi-Fi 6/6E) | 2.4 / 5 / 6 GHz | ~9.6 Gbps (OFDMA) |
 
 **Security:** WEP (broken) → WPA (TKIP) → **WPA2 (AES-CCMP)** → **WPA3 (SAE)**
+
+---
+
+### Q35. ⭐⭐⭐ 📜 Synthia sends an email to a friend from her mail application. (a) Name the application-layer and transport-layer protocols used. (b) Draw a diagram of the scenario. *(BB AD ICT 2025 written)*
+
+**(a) Protocols**
+
+| Stage | Application layer | Transport layer | Port |
+|---|---|---|---|
+| Synthia's client → her mail server (submission) | **SMTP** (with STARTTLS) | **TCP** | 587 (25 between servers; 465 for SMTPS) |
+| Her mail server → friend's mail server (relay) | **SMTP** | **TCP** | 25 |
+| Friend's server → friend's client (retrieval) | **POP3** or **IMAP** | **TCP** | 110 / 143 (995 / 993 with TLS) |
+| Finding the friend's mail server | **DNS** (MX record lookup) | UDP | 53 |
+| Webmail instead of an app | **HTTPS** | TCP | 443 |
+
+Email uses **TCP** because a message must arrive complete and in order (reliable, connection-oriented). **TLS** encrypts each hop.
+
+**(b) Diagram**
+
+```
+  Synthia's PC                                                     Friend's PC
+  (mail client: MUA)                                               (mail client: MUA)
+        |  SMTP / TCP 587                                                ^
+        v                                                                | POP3 (TCP 110)
+  +----------------+  MX record for friend's domain?  +------------+     | or IMAP (TCP 143)
+  | Sender's mail  | -------------------------------> | DNS server |     |
+  | server (MTA)   | <------ MX = mail.friend.com --- +------------+     |
+  |                |                                                     |
+  |                | ------ SMTP / TCP 25 ------> +-----------------+    |
+  +----------------+                              | Receiver's mail | ---+
+                                                  | server (MTA +   |
+                                                  | mailbox, MDA)   |
+                                                  +-----------------+
+
+  Each host: Application (SMTP/POP3/IMAP) -> Transport (TCP) -> Network (IP) -> Link -> Physical
+```
+
+**Key points:** SMTP is a **push** protocol (sending/relaying); POP3 and IMAP are **pull** protocols (retrieval). POP3 downloads and usually deletes from the server; IMAP keeps mail on the server and synchronises devices. **MIME** carries attachments. Full comparison in Q29.
+
+---
+
+### Q36. ⭐⭐ 🧮 📜 The Dhaka and Rangpur offices are linked by a WAN: distance 30 km, propagation speed 2 × 10⁸ m/s, link rate 1 Gbps, packet size 15,000 bytes, and two network devices (router/switch) on the path, each adding 5 ms processing delay. Calculate the total one-way latency. *(BB AD ICT 2025 written)*
+
+**Formulas:**\
+Propagation delay = distance / propagation speed\
+Transmission delay = packet size (bits) / link rate\
+Total latency = transmission + propagation + processing (+ queuing, assumed 0)
+
+**Solution:**\
+Propagation = 30,000 m / (2 × 10⁸ m/s) = 1.5 × 10⁻⁴ s = **0.15 ms**\
+Transmission = (15,000 × 8) bits / 10⁹ bps = 1.2 × 10⁻⁴ s = **0.12 ms**\
+Processing = 2 devices × 5 ms = **10 ms**\
+**Total one-way latency = 0.15 + 0.12 + 10 = 10.27 ms**
+
+**Comments that earn extra marks:**
+- Processing at the devices dominates; the link itself adds only 0.27 ms.
+- If the question gives an RTT of 50 ms, it is larger than 2 × 10.27 ≈ 20.5 ms, which means there is extra **queuing** and server delay (about 29.5 ms) on the round trip.
+- With store-and-forward devices, the packet is retransmitted on every hop, so for k links add k × 0.12 ms transmission delay.
+- The real Dhaka–Rangpur distance is about 300 km: propagation would be 1.5 ms, still small compared with device delays.
+- **Bandwidth-delay product** = 10⁹ × 0.15 × 10⁻³ = 150,000 bits ≈ 18.75 KB "in flight" on the link.
 
 ---
 

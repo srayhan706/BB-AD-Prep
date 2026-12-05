@@ -5,7 +5,7 @@
 >
 > **How to use:** Attempt each question before reading its green **Answer** box. Marking: +1 per correct answer, −0.25 per wrong answer.
 >
-> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem
+> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem  |  📜 = asked in a previous exam (source in brackets after the question)
 
 ---
 
@@ -18,6 +18,7 @@
   - [A4. Data Warehousing, Data Mining and Analytics](#a4-data-warehousing-data-mining-and-analytics)
   - [A5. Blockchain and Distributed Ledgers](#a5-blockchain-and-distributed-ledgers)
   - [A6. IoT, Edge, 5G and Other Emerging Technologies](#a6-iot-edge-5g-and-other-emerging-technologies)
+  - [A7. Previous-Exam Questions](#a7-previous-exam-questions)
 
 ---
 
@@ -1012,4 +1013,85 @@
 <details><summary>Answer</summary>
 
 **(b) Reduce the environmental impact of IT through energy-efficient hardware, virtualisation, better cooling and e-waste recycling:** Data-centre efficiency is measured by PUE (Power Usage Effectiveness), where values closer to 1.0 are better.
+</details>
+
+## A7. Previous-Exam Questions
+
+Questions from the **49th BCS Computer Science (2025)** paper (machine learning and AI search), plus the BB AD (ICT) 2025 written short note on AI/ML against cyber-attacks. Already in this bank: what gradient descent does (Q14).
+
+**90.** 📜 ______ is a **first-order** optimisation method. *(49th BCS CS 2025)*
+- (a) Newton's method
+- (b) Quasi-Newton
+- (c) Gradient descent
+- (d) Conjugate gradient
+
+<details><summary>Answer</summary>
+
+**(c) Gradient descent:** First-order methods use only the gradient. Newton's method uses second derivatives (the Hessian); quasi-Newton approximates them.
+</details>
+
+**91.** ⭐ 📜 Which is a **supervised** learning algorithm? *(49th BCS CS 2025)*
+- (a) K-means
+- (b) Decision tree
+- (c) Apriori
+- (d) DBSCAN
+
+<details><summary>Answer</summary>
+
+**(b) Decision tree:** Decision trees learn from labelled data. K-means and DBSCAN are clustering; Apriori is association-rule mining.
+</details>
+
+**92.** 📜 In machine learning, supervised learning means: *(49th BCS CS 2025)*
+- (a) Training with unlabelled data
+- (b) No training is needed
+- (c) Training with labelled data
+- (d) Only reinforcement signals are used
+
+<details><summary>Answer</summary>
+
+**(c) Training with labelled data:** Supervised models learn a mapping from inputs to known output labels.
+</details>
+
+**93.** 📜 The **A\*** search algorithm is: *(49th BCS CS 2025)*
+- (a) Complete but not optimal
+- (b) Optimal but not complete
+- (c) Complete, and optimal if its heuristic is admissible
+- (d) Neither complete nor optimal
+
+<details><summary>Answer</summary>
+
+**(c) Complete, and optimal if its heuristic is admissible:** A* uses f(n) = g(n) + h(n); with an admissible h (never overestimates) and positive edge costs it finds an optimal path.
+</details>
+
+**94.** 📜 **Alpha-beta pruning** in game-tree search: *(49th BCS CS 2025)*
+- (a) Can change the minimax result
+- (b) Only reduces the number of nodes evaluated
+- (c) Increases the depth of the tree
+- (d) Increases the branching factor
+
+<details><summary>Answer</summary>
+
+**(b) Only reduces the number of nodes evaluated:** It skips branches that cannot affect the decision and returns exactly the minimax value.
+</details>
+
+**95.** 📜 Which is a **NoSQL** database? *(49th BCS CS 2025)*
+- (a) MySQL
+- (b) MongoDB
+- (c) Oracle
+- (d) PostgreSQL
+
+<details><summary>Answer</summary>
+
+**(b) MongoDB:** MongoDB stores JSON-like (BSON) documents; the others are relational.
+</details>
+
+**96.** 📜 How does machine learning mainly help a bank defend against cyber-attacks? *(BB AD ICT 2025 written)*
+- (a) It replaces firewalls
+- (b) It learns normal behaviour and flags anomalies (fraud, intrusions, phishing) in real time
+- (c) It encrypts data automatically
+- (d) It removes the need for patching
+
+<details><summary>Answer</summary>
+
+**(b) It learns normal behaviour and flags anomalies (fraud, intrusions, phishing) in real time:** Anomaly detection, phishing/malware classification and behavioural analytics catch new attack patterns that fixed signatures miss. The 2025 written paper asked for a short note on this.
 </details>

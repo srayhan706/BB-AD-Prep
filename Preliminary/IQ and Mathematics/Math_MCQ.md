@@ -5,7 +5,7 @@
 >
 > **How to use:** Attempt each question before reading its green **Answer** box. Marking: +1 per correct answer, −0.25 per wrong answer.
 >
-> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem
+> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem  |  📜 = asked in a previous exam (source in brackets after the question)
 
 ---
 
@@ -23,6 +23,7 @@
   - [A9. Sets, Counting and Probability](#a9-sets-counting-and-probability)
   - [A10. Geometry and Mensuration](#a10-geometry-and-mensuration)
   - [A11. Basic Statistics](#a11-basic-statistics)
+  - [A12. Previous-Exam Questions](#a12-previous-exam-questions)
 
 ---
 
@@ -1346,4 +1347,96 @@
 <details><summary>Answer</summary>
 
 **(b) 20%:** CV = SD ÷ mean × 100. It compares relative variability across data sets.
+</details>
+
+## A12. Previous-Exam Questions
+
+Mathematics questions from the **BB AD (ICT) 2025** MCQ and written papers and the **BB Assistant Programmer 2023** papers. All answers were recomputed.
+
+**119.** ⭐ 🧮 📜 One pipe fills a tank in 4 hours and another in 6 hours. Together they fill it in: *(BB AD ICT 2025)*
+- (a) 40 hours
+- (b) 4.5 hours
+- (c) 2.4 hours
+- (d) 5 hours
+
+<details><summary>Answer</summary>
+
+**(c) 2.4 hours:** Rate = 1/4 + 1/6 = 5/12 tank per hour → time = 12/5 = 2.4 hours.
+</details>
+
+**120.** ⭐ 🧮 📜 Mr X spends 30%, 20% and 10% of his salary on three expenses and has Tk 12,000 left. His salary is: *(BB AD ICT 2025)*
+- (a) Tk 25,000
+- (b) Tk 30,000
+- (c) Tk 35,000
+- (d) Tk 3,000
+
+<details><summary>Answer</summary>
+
+**(b) Tk 30,000:** He keeps 100 − 60 = 40%: 0.4S = 12,000 → S = Tk 30,000.
+</details>
+
+**121.** 🧮 📜 A father is 36 and his son 16. How many years ago was the father three times as old as the son? *(BB AD ICT 2025)*
+- (a) 6
+- (b) 8
+- (c) 12
+- (d) 4
+
+<details><summary>Answer</summary>
+
+**(a) 6:** 36 − x = 3(16 − x) → 36 − x = 48 − 3x → x = 6.
+</details>
+
+**122.** 🧮 📜 6 Assistant Directors each bring a bag; only half of 4 Deputy Directors bring a bag. A bag is picked at random. P(it belongs to a DD)? *(BB AD ICT 2025 written)*
+- (a) 1/5
+- (b) 1/4
+- (c) 2/5
+- (d) 1/2
+
+<details><summary>Answer</summary>
+
+**(b) 1/4:** Bags: 6 (ADs) + 2 (DDs) = 8 → P = 2/8 = 1/4.
+</details>
+
+**123.** 🧮 📜 ∫₀² (2x² + 3x) dx = ? *(BB AD ICT 2025 written)*
+- (a) 34/3
+- (b) 28/3
+- (c) 10
+- (d) 14
+
+<details><summary>Answer</summary>
+
+**(a) 34/3:** [2x³/3 + 3x²/2]₀² = 16/3 + 6 = 34/3 ≈ 11.33.
+</details>
+
+**124.** 🧮 📜 If x is an integer and x + 1/x = 17/4, then x − 1/x = ? *(BB Asst. Programmer 2023 written)*
+- (a) 15/4
+- (b) 13/4
+- (c) 17/4
+- (d) 1/4
+
+<details><summary>Answer</summary>
+
+**(a) 15/4:** x + 1/x = 4 + 1/4 → x = 4 (integer), so x − 1/x = 4 − 1/4 = 15/4.
+</details>
+
+**125.** 🧮 📜 Students stand in rows. With 4 more per row there would be 2 fewer rows; with 4 fewer per row there would be 4 more rows. How many students? *(BB Asst. Programmer 2023 written)*
+- (a) 64
+- (b) 80
+- (c) 96
+- (d) 120
+
+<details><summary>Answer</summary>
+
+**(c) 96:** (x + 4)(y − 2) = xy and (x − 4)(y + 4) = xy → 2y − x = 4 and x − y = 4 → y = 8, x = 12 → 96.
+</details>
+
+**126.** 🧮 📜 If a circle's radius increases by 100%, its area increases by: *(BB Asst. Programmer 2023)*
+- (a) 100%
+- (b) 300%
+- (c) 200%
+- (d) 400%
+
+<details><summary>Answer</summary>
+
+**(b) 300%:** Radius ×2 → area ×4, an increase of 300%.
 </details>

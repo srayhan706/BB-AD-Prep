@@ -5,7 +5,7 @@
 >
 > **How to use:** Part A is the core bank carried over from the topic notes; Part B is a newer practice set. Attempt each question before reading its green **Answer** box. Marking: +1 per correct answer, −0.25 per wrong answer.
 >
-> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem
+> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem  |  📜 = asked in a previous exam (source in brackets after the question)
 
 ---
 
@@ -30,6 +30,7 @@
   - [B4. Structures, Unions, Storage, Memory and Preprocessor](#b4-structures-unions-storage-memory-and-preprocessor)
   - [B5. OOP Concepts](#b5-oop-concepts)
   - [B6. Java and C++ Specifics, Exceptions](#b6-java-and-c-specifics-exceptions)
+  - [B7. Previous-Exam Questions](#b7-previous-exam-questions)
 
 ---
 
@@ -2533,4 +2534,251 @@ System.out.println((a == b) + " " + a.equals(b));
 <details><summary>Answer</summary>
 
 **(b) Any exception type:** Place it last, after the specific handlers.
+</details>
+
+## B7. Previous-Exam Questions
+
+Questions from the **BB AD (ICT) 2025**, **BB Assistant Programmer 2023** and **49th BCS Computer Science (2025)** papers. Every output was checked by compiling and running the code. Already in this bank: `do-while` runs at least once (Q15), `continue` (Q19), encapsulation and data hiding (Q77, Q78).
+
+**205.** ⭐ 🧮 📜 Output? *(BB AD ICT 2025)*
+```cpp
+int fun(int *p) { *p = *p + 10; return *p; }
+int main() { int x = 5; cout << fun(&x); }
+```
+- (a) 15
+- (b) 10
+- (c) 25
+- (d) 5
+
+<details><summary>Answer</summary>
+
+**(a) 15:** `fun` receives the address of `x`, adds 10 to it through the pointer and returns the new value: 5 + 10 = 15 (and `x` is now 15 too).
+</details>
+
+**206.** 🧮 📜 Output? *(BB AD ICT 2025)*
+```cpp
+int x = 3, y = 2;
+if (x == 3) y = 2; else y = 3;
+cout << x << " " << y;
+```
+- (a) 3 3
+- (b) 3 2
+- (c) 2 3
+- (d) 3 1
+
+<details><summary>Answer</summary>
+
+**(b) 3 2:** `x == 3` is true, so `y = 2`; `x` is unchanged. The 2025 written paper used the same idea with `if (x == 2)`, and the answer was still 3 2.
+</details>
+
+**207.** 📜 Which does **not** achieve encapsulation? *(BB AD ICT 2025)*
+- (a) Using the private access specifier
+- (b) Using classes
+- (c) Using getter and setter methods
+- (d) Using global variables
+
+<details><summary>Answer</summary>
+
+**(d) Using global variables:** Global variables can be read and changed from anywhere, which is the opposite of hiding data behind an interface.
+</details>
+
+**208.** 📜 Which operator is normally overloaded as a **global (non-member)** function rather than a member? *(BB AD ICT 2025)*
+- (a) Postfix ++
+- (b) Comparison ==
+- (c) Stream insertion <<
+- (d) Prefix ++
+
+<details><summary>Answer</summary>
+
+**(c) Stream insertion <<:** In `cout << obj` the left operand is an `ostream`, not your class, so `operator<<` must be a non-member (often a friend).
+</details>
+
+**209.** ⭐ 📜 To keep a local variable's value between function calls in C, declare it: *(49th BCS CS 2025)*
+- (a) auto
+- (b) extern
+- (c) static
+- (d) register
+
+<details><summary>Answer</summary>
+
+**(c) static:** A static local is initialised once, lives in the data segment and keeps its value across calls.
+</details>
+
+**210.** ⭐ 📜 Which is **compile-time** polymorphism? *(49th BCS CS 2025)*
+- (a) Virtual function
+- (b) Operator overloading
+- (c) Function overriding
+- (d) Dynamic binding
+
+<details><summary>Answer</summary>
+
+**(b) Operator overloading:** Overloading (functions and operators) is resolved by the compiler. Virtual functions, overriding and dynamic binding are run-time polymorphism.
+</details>
+
+**211.** ⭐ 🧮 📜 Output? *(49th BCS CS 2025)*
+```c
+int arr[5] = {1, 2, 3, 4, 5};
+int *p = arr + 2;
+printf("%d", p[-1]);
+```
+- (a) 2
+- (b) 3
+- (c) Undefined behaviour
+- (d) Compilation error
+
+<details><summary>Answer</summary>
+
+**(a) 2:** `p` points to `arr[2]`; `p[-1]` = `*(p - 1)` = `arr[1]` = 2. A negative index is fine while the address stays inside the array.
+</details>
+
+**212.** 📜 Which correctly declares and initialises an array in C? *(49th BCS CS 2025)*
+- (a) int arr(5) = {1,2,3,4,5};
+- (b) int arr[5] = {1,2,3,4,5};
+- (c) int arr() = 1,2,3,4,5;
+- (d) Array arr(5);
+
+<details><summary>Answer</summary>
+
+**(b) int arr[5] = {1,2,3,4,5};:** C arrays use square brackets for the size and braces for the initialiser list.
+</details>
+
+**213.** 📜 Which C function writes a **single character** to a file? *(49th BCS CS 2025)*
+- (a) fputs()
+- (b) fprintf()
+- (c) fputc()
+- (d) fwrite()
+
+<details><summary>Answer</summary>
+
+**(c) fputc():** `fputc(ch, fp)` writes one character; `fputs` writes a string; `fprintf` formatted text; `fwrite` blocks of bytes.
+</details>
+
+**214.** ⭐ 🧮 📜 Output? *(49th BCS CS 2025)*
+```c
+#define MULTIPLY(a,b) a/b
+int x = 5, y = 2, result;
+result = MULTIPLY(y+x, y+x);
+printf("%d", result);
+```
+- (a) 1
+- (b) 7
+- (c) 9
+- (d) Runtime error
+
+<details><summary>Answer</summary>
+
+**(c) 9:** Macros substitute text without brackets: `y+x/y+x` = 2 + 5/2 + 5 = 2 + 2 + 5 = 9 (integer division).
+</details>
+
+**215.** 📜 The outputs of the **lexical analysis** and **syntax analysis** phases of a compiler are, respectively: *(49th BCS CS 2025)*
+- (a) Tokens and a parse tree
+- (b) A parse tree and tokens
+- (c) A syntax tree and intermediate code
+- (d) Tokens and error messages
+
+<details><summary>Answer</summary>
+
+**(a) Tokens and a parse tree:** The lexer turns characters into tokens; the parser builds a parse (syntax) tree from the tokens.
+</details>
+
+**216.** 📜 Which compiler phase performs **type checking**? *(49th BCS CS 2025)*
+- (a) Lexical analysis
+- (b) Syntax analysis
+- (c) Semantic analysis
+- (d) Code generation
+
+<details><summary>Answer</summary>
+
+**(c) Semantic analysis:** Semantic analysis checks meaning: types, declarations, scope and compatibility.
+</details>
+
+**217.** 📜 Which optimisation does **not** remove redundant code? *(49th BCS CS 2025)*
+- (a) Dead-code elimination
+- (b) Partial-redundancy elimination
+- (c) Common-subexpression elimination
+- (d) Constant folding
+
+<details><summary>Answer</summary>
+
+**(d) Constant folding:** Constant folding evaluates constant expressions at compile time (3 * 4 → 12); it does not remove redundant computations.
+</details>
+
+**218.** ⭐ 🧮 📜 Assume int is 4 bytes. Output? *(BB Asst. Programmer 2023)*
+```c
+int i = 12;
+int j = sizeof(i++);
+printf("%d %d", i, j);
+```
+- (a) 12 4
+- (b) 13 4
+- (c) Compiler error
+- (d) 0 4
+
+<details><summary>Answer</summary>
+
+**(a) 12 4:** `sizeof` is evaluated at compile time from the type, so `i++` is never executed: i stays 12.
+</details>
+
+**219.** 🧮 📜 Python: `print(9 // 2)` prints: *(BB Asst. Programmer 2023)*
+- (a) 4.5
+- (b) 4
+- (c) 5
+- (d) Error
+
+<details><summary>Answer</summary>
+
+**(b) 4:** `//` is floor division, giving the integer 4 (`9 / 2` would give 4.5).
+</details>
+
+**220.** ⭐ 📜 Which C++ operator **cannot** be overloaded? *(BB Asst. Programmer 2023)*
+- (a) `>>=`
+- (b) `&` (address-of)
+- (c) `*` (indirection)
+- (d) `.` (member access)
+
+<details><summary>Answer</summary>
+
+**(d) `.` (member access):** `.`, `::`, `.*`, `?:` and `sizeof` cannot be overloaded.
+</details>
+
+**221.** 🧮 📜 Java: what does this print? *(BB Asst. Programmer 2023)*
+```java
+int[] a = new int[0];
+System.out.print(a.length);
+```
+- (a) 0
+- (b) Compilation error: arrays cannot have size 0
+- (c) Nothing
+- (d) Compilation error: it is length() not length
+
+<details><summary>Answer</summary>
+
+**(a) 0:** A zero-length array is legal; `length` is a field and gives 0.
+</details>
+
+**222.** 🧮 📜 What happens when this C code is compiled? *(BB Asst. Programmer 2023)*
+```c
+struct xx { int x = 3; char name[] = "hello"; };
+struct xx *s = malloc(sizeof(struct xx));
+printf("%d%s", s->x, s->name);
+```
+- (a) Prints 3hello
+- (b) Compiler error
+- (c) Linker error
+- (d) Prints garbage
+
+<details><summary>Answer</summary>
+
+**(b) Compiler error:** C does not allow initialisers inside a struct declaration (`int x = 3;` is a C++11 feature), so the compiler reports an error.
+</details>
+
+**223.** 📜 Which correctly accesses the **seventh** element of `int arr[100]`? *(BB Asst. Programmer 2023)*
+- (a) arr[6]
+- (b) arr[7]
+- (c) arr{6}
+- (d) arr{7}
+
+<details><summary>Answer</summary>
+
+**(a) arr[6]:** Indexing starts at 0, so the seventh element is `arr[6]`.
 </details>

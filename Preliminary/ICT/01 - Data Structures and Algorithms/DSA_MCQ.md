@@ -5,7 +5,7 @@
 >
 > **How to use:** Part A is the core bank carried over from the topic notes; Part B is a newer practice set. Attempt each question before reading its green **Answer** box. Marking: +1 per correct answer, −0.25 per wrong answer.
 >
-> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem
+> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem  |  📜 = asked in a previous exam (source in brackets after the question)
 
 ---
 
@@ -25,6 +25,7 @@
   - [B4. Hashing](#b4-hashing)
   - [B5. Sorting & Searching](#b5-sorting--searching)
   - [B6. Algorithm Design, Recursion & Complexity](#b6-algorithm-design-recursion--complexity)
+  - [B7. Previous-Exam Questions](#b7-previous-exam-questions)
 
 ---
 
@@ -1974,4 +1975,256 @@ void p(int n) { if (n == 0) return; p(n / 2); printf("%d", n % 2); }
 <details><summary>Answer</summary>
 
 **(a) O(1):** Copying costs 1 + 2 + 4 + … < 2n over n appends, so each append is O(1) on average even though one copy costs O(n).
+</details>
+
+## B7. Previous-Exam Questions
+
+Questions from the **Bangladesh Bank AD (ICT) 2025** MCQ and written papers, the **Bangladesh Bank Assistant Programmer 2023** paper and the **49th BCS Computer Science (2025)** paper. Past-exam items already in this bank are not repeated: BFS uses a queue (Q32), best priority-queue structure is a heap (Q9), Huffman merges the two least-frequent nodes (Q107), deque allows both-end operations (Q8), all-pairs shortest path (Q39), non-linear structure (Q18), a tree has n − 1 edges (Q110), binary search needs a sorted array (Q47), queue application vs stack (Q75).
+
+**173.** ⭐ 📜 For an n-element **min-heap**, which statement is true? *(49th BCS CS 2025)*
+- (a) The smallest element can be anywhere in the tree
+- (b) It is a type of binary search tree
+- (c) Accessing (searching for) an arbitrary element is an O(n) operation
+- (d) The largest element is always at the root
+
+<details><summary>Answer</summary>
+
+**(c) Accessing (searching for) an arbitrary element is an O(n) operation:** A heap is ordered only from parent to child, so finding an arbitrary key may need a scan of all nodes. The minimum is always at the root, and a heap is not a BST.
+</details>
+
+**174.** ⭐ 🧮 📜 Time complexity of this fragment? *(49th BCS CS 2025)*
+```c
+sum = 0;
+for (i = 1; i <= n; i = i * 2)
+    for (j = 1; j < n; j++)
+        sum += i * j;
+```
+- (a) O(n)
+- (b) O(log n)
+- (c) O(n²)
+- (d) O(n log n)
+
+<details><summary>Answer</summary>
+
+**(d) O(n log n):** The outer loop doubles `i`, so it runs about log₂ n times; the inner loop runs n − 1 times for each. Total O(n log n).
+</details>
+
+**175.** 📜 To delete all nodes of a tree so that every child is deleted **before its parent**, traverse in: *(49th BCS CS 2025)*
+- (a) Preorder
+- (b) Postorder
+- (c) Inorder
+- (d) Level order
+
+<details><summary>Answer</summary>
+
+**(b) Postorder:** Postorder visits left subtree, right subtree, then the node, so children are always processed first.
+</details>
+
+**176.** ⭐ 📜 In an array-based complete binary tree with **zero-based** indexing, the left child of node i is at index: *(49th BCS CS 2025)*
+- (a) 2i
+- (b) 2i + 1
+- (c) i + 1
+- (d) i − 1
+
+<details><summary>Answer</summary>
+
+**(b) 2i + 1:** Zero-based: left = 2i + 1, right = 2i + 2, parent = ⌊(i − 1)/2⌋. With one-based indexing the left child is 2i.
+</details>
+
+**177.** 📜 The extra space used by a recursive algorithm comes mainly from the: *(49th BCS CS 2025)*
+- (a) Input size
+- (b) Output size
+- (c) Variables inside loops
+- (d) Function call stack
+
+<details><summary>Answer</summary>
+
+**(d) Function call stack:** Every active call keeps a stack frame, so the maximum recursion depth decides the extra space.
+</details>
+
+**178.** 📜 Recursion is implemented internally using a: *(49th BCS CS 2025)*
+- (a) Linked list
+- (b) Stack
+- (c) Queue
+- (d) Array
+
+<details><summary>Answer</summary>
+
+**(b) Stack:** Calls are pushed and popped in LIFO order on the call stack; any recursive algorithm can be rewritten iteratively with an explicit stack.
+</details>
+
+**179.** ⭐ 📜 Which sort uses the **divide and conquer** approach? *(49th BCS CS 2025; also BB Asst. Programmer 2023)*
+- (a) Insertion sort
+- (b) Quick sort
+- (c) Bubble sort
+- (d) Selection sort
+
+<details><summary>Answer</summary>
+
+**(b) Quick sort:** Quick sort partitions around a pivot and sorts the two parts recursively; merge sort is the other classic divide-and-conquer sort.
+</details>
+
+**180.** ⭐ 📜 A complete (simple, undirected) graph with n vertices has how many edges? *(49th BCS CS 2025)*
+- (a) n
+- (b) n(n + 1)/2
+- (c) n(n − 1)/2
+- (d) n²
+
+<details><summary>Answer</summary>
+
+**(c) n(n − 1)/2:** Every pair of distinct vertices is joined once: C(n, 2) = n(n − 1)/2.
+</details>
+
+**181.** ⭐ 📜 Which algorithm finds shortest paths in a graph with **positive** edge weights? *(49th BCS CS 2025)*
+- (a) Prim's
+- (b) Kruskal's
+- (c) Dijkstra's
+- (d) DFS
+
+<details><summary>Answer</summary>
+
+**(c) Dijkstra's:** Dijkstra's algorithm solves single-source shortest paths with non-negative weights. Prim's and Kruskal's build minimum spanning trees.
+</details>
+
+**182.** 📜 Which is **not** a characteristic of problems suited to dynamic programming? *(49th BCS CS 2025)*
+- (a) Overlapping subproblems
+- (b) Optimal substructure
+- (c) Independent subproblems
+- (d) Repeated computation of the same subproblems
+
+<details><summary>Answer</summary>
+
+**(c) Independent subproblems:** DP pays off when subproblems overlap and are recomputed. Independent subproblems suit divide and conquer.
+</details>
+
+**183.** 📜 A greedy method is **guaranteed** to give an optimal solution when the problem has: *(49th BCS CS 2025)*
+- (a) Overlapping subproblems
+- (b) Optimal substructure and the greedy-choice property
+- (c) A divide-and-conquer structure
+- (d) Independent subproblems
+
+<details><summary>Answer</summary>
+
+**(b) Optimal substructure and the greedy-choice property:** The greedy-choice property means a locally best choice is part of some optimal solution; with optimal substructure, repeating it gives a global optimum.
+</details>
+
+**184.** 📜 Which data structure allows insertion at one end and deletion at the other? *(49th BCS CS 2025)*
+- (a) Stack
+- (b) Tree
+- (c) Queue
+- (d) Graph
+
+<details><summary>Answer</summary>
+
+**(c) Queue:** A queue enqueues at the rear and dequeues at the front (FIFO). A stack inserts and deletes at the same end.
+</details>
+
+**185.** 📜 The chromatic **number** (minimum colours for a proper vertex colouring) of a bipartite graph with at least one edge is: *(49th BCS CS 2025)*
+- (a) 1
+- (b) 2
+- (c) 3
+- (d) 4
+
+<details><summary>Answer</summary>
+
+**(b) 2:** The two parts can each take one colour, and one edge forces two colours. (The paper said "chromatic index"; strictly the edge-chromatic index of a bipartite graph equals its maximum degree, by Kőnig's theorem.)
+</details>
+
+**186.** ⭐ 📜 What is the advantage of linear search over binary search? *(BB AD ICT 2025)*
+- (a) It needs the array to be ordered
+- (b) It makes fewer comparisons
+- (c) It has lower time and space complexity
+- (d) It works whether or not the array is sorted
+
+<details><summary>Answer</summary>
+
+**(d) It works whether or not the array is sorted:** Linear search checks elements one by one, so it needs no ordering (and works on linked lists). Binary search is faster but needs sorted, randomly accessible data.
+</details>
+
+**187.** 🧮 📜 Worst-case time to insert n elements one by one into an initially empty linked list that must be kept **sorted**: *(BB AD ICT 2025)*
+- (a) Θ(n)
+- (b) Θ(n log n)
+- (c) Θ(n²)
+- (d) Θ(1)
+
+<details><summary>Answer</summary>
+
+**(c) Θ(n²):** Each insertion may scan the whole list to find its position: 0 + 1 + … + (n − 1) = Θ(n²).
+</details>
+
+**188.** 📜 Which is an application of the **stack** data structure? *(BB AD ICT 2025)*
+- (a) Managing function calls
+- (b) The stock span problem
+- (c) Arithmetic expression evaluation
+- (d) All of the above
+
+<details><summary>Answer</summary>
+
+**(d) All of the above:** All three rely on LIFO order: the call stack, the stock-span algorithm (pop smaller previous prices), and postfix/infix evaluation.
+</details>
+
+**189.** ⭐ 📜 Which sorting algorithm guarantees O(n log n) time in the **worst** case? *(BB AD ICT 2025)*
+- (a) Quick sort
+- (b) Bubble sort
+- (c) Merge sort
+- (d) Insertion sort
+
+<details><summary>Answer</summary>
+
+**(c) Merge sort:** Merge sort always splits in half and merges in linear time: Θ(n log n) in every case. Quick sort degrades to O(n²).
+</details>
+
+**190.** ⭐ 🧮 📜 Build a **min-heap** from the array [56, 33, 48, 29, 99, 12, 344] using bottom-up heapify. The resulting array is: *(BB AD ICT 2025 written)*
+- (a) [12, 29, 48, 33, 99, 56, 344]
+- (b) [12, 33, 29, 56, 99, 48, 344]
+- (c) [12, 29, 33, 48, 56, 99, 344]
+- (d) [344, 99, 56, 48, 33, 29, 12]
+
+<details><summary>Answer</summary>
+
+**(a) [12, 29, 48, 33, 99, 56, 344]:** Heapify from index 2 down to 0: 48 ↔ 12, then 33 ↔ 29, then 56 ↔ 12 and 56 ↔ 48. Inserting the keys one at a time gives a different valid heap, (b). This was a written question in the 2025 paper.
+</details>
+
+**191.** 🧮 📜 Hash table of size 13, h(k) = k mod 13, linear probing. Insert 10, 3, 6, 16, 17, 19 in order. At which index is **19** stored? *(BB Asst. Programmer 2023 written)*
+- (a) 6
+- (b) 7
+- (c) 8
+- (d) 9
+
+<details><summary>Answer</summary>
+
+**(b) 7:** 10→10, 3→3, 6→6, 16→3 taken→4, 17→4 taken→5, 19→6 taken→7.
+</details>
+
+**192.** 🧮 📜 In a complete k-ary tree every internal node has exactly k children. With n internal nodes, the number of leaves is: *(BB Asst. Programmer 2023)*
+- (a) nk
+- (b) (n − 1)k + 1
+- (c) n(k − 1)
+- (d) n(k − 1) + 1
+
+<details><summary>Answer</summary>
+
+**(d) n(k − 1) + 1:** Total nodes = nk + 1 (every node except the root is a child). Leaves = nk + 1 − n = n(k − 1) + 1. For k = 2 this gives n + 1.
+</details>
+
+**193.** 📜 Access time to a compiler's **symbol table** is logarithmic if the table is implemented as a: *(BB Asst. Programmer 2023)*
+- (a) Linear list
+- (b) Search tree (balanced)
+- (c) Hash table
+- (d) Self-organising list
+
+<details><summary>Answer</summary>
+
+**(b) Search tree (balanced):** A balanced search tree gives O(log n) lookup. A hash table gives O(1) on average; a linear list gives O(n).
+</details>
+
+**194.** 📜 Which is **not** a required condition for binary search? *(BB Asst. Programmer 2023)*
+- (a) The list must be sorted
+- (b) Direct access to the middle element of any sublist
+- (c) A mechanism to insert and delete elements in the list
+- (d) None of these
+
+<details><summary>Answer</summary>
+
+**(c) A mechanism to insert and delete elements in the list:** Binary search needs sorted data and random access to the middle element. It does not need insertion or deletion.
 </details>

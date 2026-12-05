@@ -6,7 +6,7 @@
 > **How to use:** Written-exam bank: Part B has full model answers, Part C is the night-before cheat sheet. This topic's MCQs (old Part A) now live in `Preliminary/ICT/04 - Structured and Object-Oriented Programming/Programming_MCQ.md`.
 > Examples are in **Java** unless marked **C++** (destructors, multiple inheritance and `virtual` are C++-specific topics).
 >
-> ⭐ = very frequently asked  |  🖥️ = output-prediction / code question
+> ⭐ = very frequently asked  |  🖥️ = output-prediction / code question  |  📜 = asked in a previous exam (source in brackets)
 
 ---
 
@@ -575,6 +575,56 @@ public class Bank {
 - **Downcasting:** parent reference → child type (`Dog d = (Dog) a;`). Explicit; throws `ClassCastException` if the object isn't actually a Dog. Check first with `instanceof`.
 
 **(c) Immutable class** (e.g. `String`): state cannot change after creation. Steps: declare class `final`; all fields `private final`; no setters; initialize via constructor; return defensive copies of mutable fields. Benefits: thread-safe, safe as HashMap keys, cacheable.
+
+---
+
+### Q19. ⭐⭐⭐ 📜 In the code below, which methods overload, override or hide superclass methods? *(BB Assistant Programmer 2023 written)*
+
+```java
+class A {
+    public void m1() { System.out.println("A.m1()"); }
+    public void m2(int i) { System.out.println("A.m2(int)"); }
+    public void m3(int i) { System.out.println("A.m3(int)"); }
+    public static void m4(int i) { System.out.println("A.m4(int)"); }
+}
+
+class B extends A {
+    public static void m1(int i) { System.out.println("B.m1(int)"); }   // overloads m1
+    @Override
+    public void m2(int i) { System.out.println("B.m2(int)"); }          // overrides m2
+    public void m3(String s) { System.out.println("B.m3(String)"); }    // overloads m3
+    public static void m4(int i) { System.out.println("B.m4(int)"); }   // hides A.m4
+}
+```
+
+| Method in B | Relationship to A | Reason |
+|---|---|---|
+| `static m1(int)` | **Overloads** `m1()` | Same name, different parameter list. It is static, but that does not matter for overloading |
+| `m2(int)` | **Overrides** `m2(int)` | Instance method, same signature and return type; chosen at **run time** |
+| `m3(String)` | **Overloads** `m3(int)` | Same name, different parameter type; B now has both `m3(int)` (inherited) and `m3(String)` |
+| `static m4(int)` | **Hides** `A.m4(int)` | Static method with the same signature; chosen at **compile time** by the reference type |
+
+**Demonstration (output verified):**
+
+```java
+A ref = new B();
+ref.m1();     // A.m1()      inherited, not overridden
+ref.m2(5);    // B.m2(int)   overriding: actual object decides
+ref.m3(5);    // A.m3(int)   B.m3(String) does not match an int argument
+ref.m4(5);    // A.m4(int)   hiding: reference type A decides
+B.m4(5);      // B.m4(int)
+B.m1(5);      // B.m1(int)
+```
+
+| Basis | Overloading | Overriding | Hiding |
+|---|---|---|---|
+| Methods | Same name, **different parameters** | Instance method, **same signature** | **Static** method, same signature |
+| Where | Same class or subclass | Subclass | Subclass |
+| Resolved | Compile time | **Run time** (dynamic dispatch) | Compile time (reference type) |
+| Polymorphism | Static | Dynamic | None |
+| `@Override` allowed | No | Yes | No (compile error) |
+
+**Rules to remember:** an instance method cannot override a static method and a static method cannot hide an instance method with the same signature (both are compile errors). Private and final methods cannot be overridden.
 
 ---
 

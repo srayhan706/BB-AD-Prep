@@ -5,7 +5,7 @@
 >
 > **How to use:** Part A is the core bank carried over from the topic notes; Part B is a newer practice set. Attempt each question before reading its green **Answer** box. Marking: +1 per correct answer, −0.25 per wrong answer.
 >
-> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem
+> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem  |  📜 = asked in a previous exam (source in brackets after the question)
 
 ---
 
@@ -26,6 +26,7 @@
   - [B5. Malware and Attacks](#b5-malware-and-attacks)
   - [B6. Secure Programming (OWASP)](#b6-secure-programming-owasp)
   - [B7. Data Security and Privacy](#b7-data-security-and-privacy)
+  - [B8. Previous-Exam Questions](#b8-previous-exam-questions)
 
 ---
 
@@ -1676,4 +1677,74 @@
 <details><summary>Answer</summary>
 
 **(a) Data sovereignty / data localisation:** Regulators, including central banks, may require local storage or approval for offshore cloud use.
+</details>
+
+## B8. Previous-Exam Questions
+
+Questions from the **BB AD (ICT) 2025** papers and the **BB Assistant Programmer 2023** written paper. Already in this bank: what a digital signature provides (Q23) and how it is created (Q84), Diffie-Hellman's purpose (Q17).
+
+**148.** ⭐ 📜 Which algorithm is commonly used for **digital signatures**? *(BB AD ICT 2025)*
+- (a) AES
+- (b) RSA
+- (c) DES
+- (d) Diffie-Hellman
+
+<details><summary>Answer</summary>
+
+**(b) RSA:** RSA (or DSA/ECDSA) signs with the private key. AES and DES are symmetric ciphers; Diffie-Hellman only exchanges keys. The 2025 paper asked this twice.
+</details>
+
+**149.** ⭐ 📜 Which encryption secures **email in transit** between mail servers and clients? *(BB AD ICT 2025)*
+- (a) Symmetric encryption only
+- (b) Asymmetric encryption only
+- (c) TLS (STARTTLS / SMTPS)
+- (d) Hashing
+
+<details><summary>Answer</summary>
+
+**(c) TLS (STARTTLS / SMTPS):** TLS protects the connection (and itself uses both asymmetric and symmetric cryptography). End-to-end email encryption uses S/MIME or PGP.
+</details>
+
+**150.** 📜 Which algorithms are used in email security? *(BB AD ICT 2025)*
+- (a) AES
+- (b) RSA
+- (c) SHA
+- (d) All of the above
+
+<details><summary>Answer</summary>
+
+**(d) All of the above:** S/MIME and PGP use RSA (key exchange and signatures), AES (encrypting the message) and SHA (hashing for signatures).
+</details>
+
+**151.** 📜 In the CIA model, the threat of **interception** mainly attacks: *(BB Asst. Programmer 2023 written)*
+- (a) Confidentiality
+- (b) Integrity
+- (c) Availability
+- (d) Non-repudiation
+
+<details><summary>Answer</summary>
+
+**(a) Confidentiality:** Interception → confidentiality; falsification (modification) and masquerade → integrity/authenticity; denial of service → availability. This was asked as a written question.
+</details>
+
+**152.** 📜 In a man-in-the-middle attack on plain Diffie-Hellman, the attacker: *(BB Asst. Programmer 2023 written)*
+- (a) Breaks the discrete logarithm
+- (b) Sets up a separate shared key with each party and relays the traffic
+- (c) Reads the private keys from the network
+- (d) Factorises the modulus
+
+<details><summary>Answer</summary>
+
+**(b) Sets up a separate shared key with each party and relays the traffic:** Mallory sends her own public values to Alice and Bob, so each shares a key with Mallory. Authenticating the exchange (signatures, certificates, as in TLS) prevents it.
+</details>
+
+**153.** 📜 To give a messaging app **end-to-end** encryption at the lowest development and maintenance cost, the encryption should be added at the: *(BB Asst. Programmer 2023 written)*
+- (a) Physical layer
+- (b) Data link layer
+- (c) Network layer
+- (d) Application layer
+
+<details><summary>Answer</summary>
+
+**(d) Application layer:** Only the application layer sees the message at both endpoints, so it alone gives true end-to-end protection with no change to network devices.
 </details>

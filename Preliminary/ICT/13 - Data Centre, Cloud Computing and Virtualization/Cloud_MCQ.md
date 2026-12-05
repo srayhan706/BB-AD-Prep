@@ -5,7 +5,7 @@
 >
 > **How to use:** Part A is the core bank carried over from the topic notes; Part B is a newer practice set. Attempt each question before reading its green **Answer** box. Marking: +1 per correct answer, −0.25 per wrong answer.
 >
-> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem
+> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem  |  📜 = asked in a previous exam (source in brackets after the question)
 
 ---
 
@@ -25,6 +25,7 @@
   - [B5. Disaster Recovery and Business Continuity](#b5-disaster-recovery-and-business-continuity)
   - [B6. Data Centre Infrastructure](#b6-data-centre-infrastructure)
   - [B7. Cloud Security and Governance](#b7-cloud-security-and-governance)
+  - [B8. Previous-Exam Questions](#b8-previous-exam-questions)
 
 ---
 
@@ -1420,4 +1421,41 @@
 <details><summary>Answer</summary>
 
 **(b) API calls and management actions (who did what, when and from where) for security investigation and compliance:** Send them to a protected account or SIEM so that attackers cannot erase their tracks.
+</details>
+
+## B8. Previous-Exam Questions
+
+Questions from the **BB AD (ICT) 2025** papers and the **49th BCS Computer Science (2025)** paper. Already in this bank: Docker Hub as the public image registry (Q65).
+
+**125.** ⭐ 📜 What are **Docker** and **Docker Hub**? *(BB AD ICT 2025)*
+- (a) Docker is a container platform; Docker Hub is a cloud repository (registry) for Docker images
+- (b) Docker is virtual-machine software; Docker Hub is a database
+- (c) Docker is a programming language; Docker Hub is a code editor
+- (d) Docker is a firewall; Docker Hub is a security tool
+
+<details><summary>Answer</summary>
+
+**(a) Docker is a container platform; Docker Hub is a cloud repository (registry) for Docker images:** Images are built with Docker and pushed to/pulled from a registry such as Docker Hub.
+</details>
+
+**126.** 📜 **Garbage collection** is needed inside an SSD because: *(49th BCS CS 2025)*
+- (a) Flash cells must be erased before they can be rewritten
+- (b) SSDs cannot store large files
+- (c) SSDs do not support random access
+- (d) It reduces read latency
+
+<details><summary>Answer</summary>
+
+**(a) Flash cells must be erased before they can be rewritten:** NAND flash cannot overwrite in place and erases whole blocks, so the controller moves valid pages and erases blocks of stale pages (helped by TRIM).
+</details>
+
+**127.** ⭐ 📜 Bangladesh Bank's mail, DNS and web servers must be reachable from the Internet while internal servers stay protected. Where should the public servers be placed? *(BB AD ICT 2025 written)*
+- (a) On the internal LAN
+- (b) In a DMZ between an external and an internal firewall
+- (c) Outside every firewall
+- (d) On the database server
+
+<details><summary>Answer</summary>
+
+**(b) In a DMZ between an external and an internal firewall:** A DMZ isolates public-facing servers; if one is compromised, the internal firewall still protects the core network. The 2025 written paper asked for this diagram.
 </details>

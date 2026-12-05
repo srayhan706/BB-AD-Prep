@@ -5,7 +5,7 @@
 >
 > **How to use:** Part A is the core bank carried over from the topic notes; Part B is a newer practice set. Attempt each question before reading its green **Answer** box. Marking: +1 per correct answer, −0.25 per wrong answer.
 >
-> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem
+> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem  |  📜 = asked in a previous exam (source in brackets after the question)
 
 ---
 
@@ -26,6 +26,7 @@
   - [B5. Memory Management and Virtual Memory](#b5-memory-management-and-virtual-memory)
   - [B6. File Systems, Disk and I/O](#b6-file-systems-disk-and-io)
   - [B7. Linux and Windows Practice](#b7-linux-and-windows-practice)
+  - [B8. Previous-Exam Questions](#b8-previous-exam-questions)
 
 ---
 
@@ -1463,4 +1464,129 @@ printf("X\n");
 <details><summary>Answer</summary>
 
 **(b) A hierarchical database storing OS and application configuration settings:** Its main hives include HKEY_LOCAL_MACHINE and HKEY_CURRENT_USER. Edit it with care (`regedit`).
+</details>
+
+## B8. Previous-Exam Questions
+
+Questions from the **BB AD (ICT) 2025** and **49th BCS Computer Science (2025)** papers. Already in this bank: thrashing (Q40), TLB effective access time (Q39), critical-section requirements (Q21), a process that requests I/O goes to the waiting state (Q67).
+
+**128.** ⭐ 📜 Which is **not** required of a solution to the critical-section problem? *(49th BCS CS 2025)*
+- (a) Mutual exclusion
+- (b) Bounded waiting
+- (c) Circular waiting
+- (d) Progress
+
+<details><summary>Answer</summary>
+
+**(c) Circular waiting:** The three requirements are mutual exclusion, progress and bounded waiting. Circular wait is a deadlock condition.
+</details>
+
+**129.** 📜 In virtual memory, the TLB is used to: *(49th BCS CS 2025)*
+- (a) Store instructions
+- (b) Control data transfers
+- (c) Handle cache misses
+- (d) Translate virtual addresses to physical addresses quickly
+
+<details><summary>Answer</summary>
+
+**(d) Translate virtual addresses to physical addresses quickly:** The TLB caches recent page-table entries, avoiding a slow page-table walk on most accesses.
+</details>
+
+**130.** 📜 ______ uses disk space as an extension of RAM. *(49th BCS CS 2025)*
+- (a) Caching
+- (b) Virtual memory
+- (c) Spooling
+- (d) Buffering
+
+<details><summary>Answer</summary>
+
+**(b) Virtual memory:** Virtual memory keeps inactive pages in swap space on disk, so processes can be larger than physical RAM.
+</details>
+
+**131.** ⭐ 🧮 📜 P1, P2, P3 arrive at time 0 with bursts 6, 8, 3 ms. Under **SJF**, which is true? *(49th BCS CS 2025)*
+- (a) Waiting time of P1 is 3 ms
+- (b) Turnaround time of P3 is 9 ms
+- (c) Waiting time of P2 is 6 ms
+- (d) Turnaround time of P1 is 8 ms
+
+<details><summary>Answer</summary>
+
+**(a) Waiting time of P1 is 3 ms:** Order P3 (0–3), P1 (3–9), P2 (9–17). Waiting: P3 0, P1 3, P2 9. Turnaround: P3 3, P1 9, P2 17.
+</details>
+
+**132.** 📜 Basic file operations provided by OS system calls include: *(49th BCS CS 2025)*
+- (a) Read, write, delete
+- (b) Write, print, reposition
+- (c) Delete, truncate, sort
+- (d) Modify, update, sort
+
+<details><summary>Answer</summary>
+
+**(a) Read, write, delete:** File system calls: create, open, close, read, write, reposition (seek), delete, truncate. Print and sort are not file system calls.
+</details>
+
+**133.** 📜 Which scheduling algorithm is **non-preemptive**? *(49th BCS CS 2025)*
+- (a) FCFS
+- (b) Round Robin
+- (c) Shortest Remaining Time First
+- (d) None of these
+
+<details><summary>Answer</summary>
+
+**(a) FCFS:** FCFS runs each process until it finishes or blocks. RR and SRTF preempt.
+</details>
+
+**134.** ⭐ 📜 A page fault occurs when: *(49th BCS CS 2025)*
+- (a) Deadlock happens in memory
+- (b) Segmentation starts
+- (c) A page is found in memory
+- (d) The referenced page is not in main memory
+
+<details><summary>Answer</summary>
+
+**(d) The referenced page is not in main memory:** The MMU finds the valid bit off, traps to the OS, which loads the page from disk and restarts the instruction.
+</details>
+
+**135.** 🧮 📜 P1 holds R1 and requests R2; P2 holds R2 and requests R1 (single instances, no preemption). The minimum extra resources needed to break the deadlock: *(49th BCS CS 2025)*
+- (a) 0
+- (b) 1 unit of R1 or 1 unit of R2
+- (c) 2 units (one of each)
+- (d) Not enough information
+
+<details><summary>Answer</summary>
+
+**(b) 1 unit of R1 or 1 unit of R2:** One extra R2 lets P1 finish and release R1, which then lets P2 finish (or one extra R1 lets P2 go first).
+</details>
+
+**136.** 📜 Which page-replacement algorithm replaces the page **not used for the longest time**? *(49th BCS CS 2025)*
+- (a) MRU
+- (b) LRU
+- (c) FIFO
+- (d) LIFO
+
+<details><summary>Answer</summary>
+
+**(b) LRU:** Least Recently Used evicts the page whose last use is furthest in the past.
+</details>
+
+**137.** ⭐ 🧮 📜 Non-preemptive **priority** scheduling (lower number = higher priority), all arriving at 0: P1 (burst 10, priority 3), P2 (1, 1), P3 (2, 4), P4 (1, 5), P5 (5, 2). Average **turnaround** time? *(BB AD ICT 2025)*
+- (a) 10
+- (b) 12
+- (c) 9.2
+- (d) 8.6
+
+<details><summary>Answer</summary>
+
+**(b) 12:** Order P2, P5, P1, P3, P4 → completion 1, 6, 16, 18, 19 → average TAT = 60/5 = 12. (Average waiting time is 8.2.)
+</details>
+
+**138.** 📜 Which data structure is normally used for an OS **ready queue** under FCFS/Round-Robin scheduling? *(BB AD ICT 2025)*
+- (a) Stack
+- (b) Queue
+- (c) Tree
+- (d) Hash table
+
+<details><summary>Answer</summary>
+
+**(b) Queue:** Processes wait in FIFO order. (Priority scheduling uses a priority queue, usually a heap.)
 </details>

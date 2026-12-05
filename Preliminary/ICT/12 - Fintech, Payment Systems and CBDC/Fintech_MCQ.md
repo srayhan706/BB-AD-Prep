@@ -5,7 +5,7 @@
 >
 > **How to use:** Attempt each question before reading its green **Answer** box. Marking: +1 per correct answer, −0.25 per wrong answer.
 >
-> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem
+> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem  |  📜 = asked in a previous exam (source in brackets after the question)
 >
 > ⚠️ Bangladesh-specific facts (launch years, limits, system names) are from Bangladesh Bank publications up to 2025. Recheck limits and rule changes on bb.org.bd before the exam, since they change by circular.
 
@@ -21,6 +21,7 @@
   - [A5. Central Bank Digital Currency (CBDC) and Crypto-assets](#a5-central-bank-digital-currency-cbdc-and-crypto-assets)
   - [A6. Core Banking, Channels and Banking Technology](#a6-core-banking-channels-and-banking-technology)
   - [A7. More on CBDC and Crypto-assets](#a7-more-on-cbdc-and-crypto-assets)
+  - [A8. Previous-Exam Style: Full Forms and Basics](#a8-previous-exam-style-full-forms-and-basics)
 
 ---
 
@@ -1017,4 +1018,140 @@
 <details><summary>Answer</summary>
 
 **(b) The central bank or state might be able to see every individual transaction:** Designs explore tiered privacy (small payments more private) while keeping AML/CFT controls.
+</details>
+
+## A8. Previous-Exam Style: Full Forms and Basics
+
+Fintech, payment systems and CBDC are **new in circular 95/2026**, so no BB AD (ICT) paper has tested them yet. Bank IT papers set by BIBM and other bodies ask mainly **full forms and one-line definitions** (e.g. "RTGS is a: payment system", 2023). These questions practise that style for Bangladesh's payment systems.
+
+**90.** ⭐ 📜 RTGS is a: *(BIBM bank exam 2023)*
+- (a) Payment system
+- (b) Government system
+- (c) Rights-based group
+- (d) Anti-virus software
+
+<details><summary>Answer</summary>
+
+**(a) Payment system:** Real-Time Gross Settlement: a payment system that settles large-value payments one by one in real time. Bangladesh's is BD-RTGS.
+</details>
+
+**91.** ⭐ 📜 **BEFTN** stands for: *(bank IT exams)*
+- (a) Bangladesh Electronic Funds Transfer Network
+- (b) Bangladesh Electronic Financial Transaction Node
+- (c) Bank Electronic Fund Transfer Network
+- (d) Bangladesh E-Finance Transfer Network
+
+<details><summary>Answer</summary>
+
+**(a) Bangladesh Electronic Funds Transfer Network:** BEFTN handles batch electronic credit and debit transfers; with BACPS it forms BACH.
+</details>
+
+**92.** ⭐ 📜 **BACH** stands for: *(bank IT exams)*
+- (a) Bangladesh Automated Clearing House
+- (b) Bank Account Clearing Hub
+- (c) Bangladesh Automated Cheque Handler
+- (d) Bangladesh Automated Credit House
+
+<details><summary>Answer</summary>
+
+**(a) Bangladesh Automated Clearing House:** BACH = BACPS (cheque clearing) + BEFTN (electronic funds transfer), operated by Bangladesh Bank.
+</details>
+
+**93.** 📜 **BACPS** stands for: *(bank IT exams)*
+- (a) Bangladesh Automated Cheque Processing System
+- (b) Bangladesh Automated Clearing and Payment System
+- (c) Bank Automated Cheque Posting Service
+- (d) Bangladesh Account Clearing Processing System
+
+<details><summary>Answer</summary>
+
+**(a) Bangladesh Automated Cheque Processing System:** BACPS clears cheques by image-based truncation.
+</details>
+
+**94.** ⭐ 📜 **NPSB** stands for: *(bank IT exams)*
+- (a) National Payment Switch Bangladesh
+- (b) National Payment System Bureau
+- (c) National Payment Settlement Bank
+- (d) Network Payment Switch Bangladesh
+
+<details><summary>Answer</summary>
+
+**(a) National Payment Switch Bangladesh:** NPSB makes cards interoperable at other banks' ATMs/POS and handles interbank fund transfers.
+</details>
+
+**95.** 📜 **MICR**, printed on cheques, stands for: *(bank IT exams)*
+- (a) Magnetic Ink Character Recognition
+- (b) Machine Ink Code Reader
+- (c) Magnetic Image Cheque Recognition
+- (d) Micro Ink Character Reader
+
+<details><summary>Answer</summary>
+
+**(a) Magnetic Ink Character Recognition:** The MICR line encodes cheque number, routing number and account number in magnetic ink for machine reading.
+</details>
+
+**96.** ⭐ 📜 **CBDC** stands for: *(bank IT exams)*
+- (a) Central Bank Digital Currency
+- (b) Central Banking Data Centre
+- (c) Commercial Bank Digital Currency
+- (d) Certified Bank Digital Coin
+
+<details><summary>Answer</summary>
+
+**(a) Central Bank Digital Currency:** A CBDC is digital money issued by, and a liability of, the central bank.
+</details>
+
+**97.** ⭐ 📜 **SWIFT** stands for: *(bank IT exams)*
+- (a) Society for Worldwide Interbank Financial Telecommunication
+- (b) Secure Worldwide Interbank Funds Transfer
+- (c) System for Worldwide International Fund Transfer
+- (d) Society for World Investment and Financial Trade
+
+<details><summary>Answer</summary>
+
+**(a) Society for Worldwide Interbank Financial Telecommunication:** SWIFT is a secure financial messaging network; it does not settle payments itself.
+</details>
+
+**98.** 📜 **MFS** in Bangladesh stands for: *(bank IT exams)*
+- (a) Mobile Financial Services
+- (b) Money Flow System
+- (c) Mobile Fund Switch
+- (d) Merchant Financial Service
+
+<details><summary>Answer</summary>
+
+**(a) Mobile Financial Services:** MFS (bKash, Rocket, Nagad) follow Bangladesh's bank-led model.
+</details>
+
+**99.** 📜 **KYC** stands for: *(bank IT exams)*
+- (a) Know Your Customer
+- (b) Keep Your Credentials
+- (c) Key Yield Calculation
+- (d) Know Your Card
+
+<details><summary>Answer</summary>
+
+**(a) Know Your Customer:** KYC = identifying and verifying customers; e-KYC does it digitally against the NID database.
+</details>
+
+**100.** 📜 **BFIU** stands for: *(bank IT exams)*
+- (a) Bangladesh Financial Intelligence Unit
+- (b) Bank Fraud Investigation Unit
+- (c) Bangladesh Finance and Investment Union
+- (d) Bangladesh Foreign Investment Unit
+
+<details><summary>Answer</summary>
+
+**(a) Bangladesh Financial Intelligence Unit:** BFIU is Bangladesh's national financial intelligence unit for AML/CFT; it receives STRs from banks.
+</details>
+
+**101.** 📜 **PSP** and **PSO**, licensed by Bangladesh Bank, stand for: *(bank IT exams)*
+- (a) Payment Service Provider and Payment System Operator
+- (b) Private Settlement Provider and Public System Operator
+- (c) Payment Switch Provider and Payment Security Officer
+- (d) Payment Settlement Partner and Payment Service Operator
+
+<details><summary>Answer</summary>
+
+**(a) Payment Service Provider and Payment System Operator:** A PSO runs a payment system or switch; a PSP offers payment services (e-wallets) to users.
 </details>

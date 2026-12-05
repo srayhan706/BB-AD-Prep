@@ -5,7 +5,7 @@
 >
 > **How to use:** Part A is the core bank carried over from the topic notes; Part B is a newer practice set. Attempt each question before reading its green **Answer** box. Marking: +1 per correct answer, −0.25 per wrong answer.
 >
-> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem
+> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem  |  📜 = asked in a previous exam (source in brackets after the question)
 >
 > 🔗 Physical-layer and data-link MCQs (media, encoding, multiplexing, framing, error and flow control) are also in `09 - Computer Networking/Networking_MCQ.md` sections A2–A3.
 
@@ -28,6 +28,7 @@
   - [B5. Multiplexing, Spread Spectrum and Multiple Access](#b5-multiplexing-spread-spectrum-and-multiple-access)
   - [B6. Transmission Media and Wireless](#b6-transmission-media-and-wireless)
   - [B7. Error Detection and Correction](#b7-error-detection-and-correction)
+  - [B8. Previous-Exam Questions](#b8-previous-exam-questions)
 
 ---
 
@@ -1370,4 +1371,41 @@
 <details><summary>Answer</summary>
 
 **(b) Any cyclic shift (rotation) of a codeword is also a codeword:** CRCs are cyclic codes, so polynomial division with shift registers implements them cheaply in hardware.
+</details>
+
+## B8. Previous-Exam Questions
+
+Questions from the **49th BCS Computer Science (2025)** paper. Already in this bank: guided (wired) media (Q37), synchronous TDM (Q33).
+
+**120.** ⭐ 📜 During a telephone conversation, the communication mode is: *(49th BCS CS 2025)*
+- (a) Simplex
+- (b) Full-duplex
+- (c) Half-duplex
+- (d) Multiplex
+
+<details><summary>Answer</summary>
+
+**(b) Full-duplex:** Both parties can talk and listen at the same time. A walkie-talkie is half-duplex; TV broadcast is simplex.
+</details>
+
+**121.** 📜 ______ combines several signals on one medium by giving each a different **time slot**. *(49th BCS CS 2025)*
+- (a) FDM
+- (b) TDM
+- (c) WDM
+- (d) SDM
+
+<details><summary>Answer</summary>
+
+**(b) TDM:** Time Division Multiplexing; FDM divides by frequency and WDM by light wavelength.
+</details>
+
+**122.** 📜 Which is a **guided** transmission medium? *(49th BCS CS 2025)*
+- (a) Radio wave
+- (b) Microwave
+- (c) Coaxial cable
+- (d) Infrared
+
+<details><summary>Answer</summary>
+
+**(c) Coaxial cable:** Guided media: twisted pair, coaxial cable, optical fibre. Radio, microwave and infrared are unguided (wireless).
 </details>

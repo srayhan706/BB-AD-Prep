@@ -5,7 +5,7 @@
 >
 > **How to use:** Written-exam bank: Part B has full model answers, Part C is the night-before cheat sheet. This topic's MCQs (old Part A) now live in `Preliminary/ICT/03 - Software Engineering/SE_MCQ.md`.
 >
-> ⭐ = very frequently asked  |  🧮 = numerical / trace problem (written exam favourite)
+> ⭐ = very frequently asked  |  🧮 = numerical / trace problem (written exam favourite)  |  📜 = asked in a previous exam (source in brackets)
 
 ---
 
@@ -325,6 +325,58 @@ Maintenance typically accounts for **60–80%** of total lifetime cost. **Lehman
 | "Customer can transfer money" | "Transfer completes in < 3 s; 99.9% uptime" |
 | Verified by functional testing | Verified by performance/security/usability testing |
 | Mandatory for the system to work | Constrain the design |
+
+---
+
+### Q14. ⭐⭐ 📜 Draw a class diagram: a token-ring LAN consists of nodes around which packets are sent. Every node has a unique name and refers to its next node. Workstations originate messages; servers and printers are nodes that can receive messages. Packets contain an originator, a destination and content. A LAN is a circular configuration of nodes. *(BB Assistant Programmer 2023 written)*
+
+**Step 1: find classes (nouns):** LAN, Node, Workstation, Server, Printer, Packet.\
+**Step 2: attributes and operations:** Node has `name` (unique) and `next`; Packet has `originator`, `destination`, `content`.\
+**Step 3: relationships:** Workstation, Server and Printer **are** Nodes (generalisation); each Node **refers to one next Node** (self-association, which makes the ring); a LAN **is composed of** nodes; a Packet **refers to** an originator (Workstation) and a destination (Node).
+
+```
+                         +---------------------------+
+                         |            LAN            |
+                         +---------------------------+
+                         | + addNode(n : Node)       |
+                         | + send(p : Packet)        |
+                         +---------------------------+
+                                     ◆ 1
+                                     |  consists of (composition)
+                                     | 2..*
+                         +---------------------------+   next   1
+                         |       Node {abstract}     |---------------+
+                         +---------------------------+               |
+                         | - name : String {unique}  | 1             |
+                         | - next : Node             |<--------------+   (self-association)
+                         +---------------------------+
+                         | + receive(p : Packet)     |
+                         | + forward(p : Packet)     |
+                         +---------------------------+
+                                     △
+                 +-------------------+-------------------+
+                 |                   |                   |
+     +---------------------+ +----------------+ +----------------+
+     |     Workstation     | |     Server     | |    Printer     |
+     +---------------------+ +----------------+ +----------------+
+     | + originate(dest,   | | + receive(p)   | | + receive(p)   |
+     |   content) : Packet | |                | | + print()      |
+     +---------------------+ +----------------+ +----------------+
+                |  1 originator                         ^
+                |                                       | 1 destination (any Node)
+                v  0..*                                 |
+     +---------------------------------------------------------+
+     |                         Packet                          |
+     +---------------------------------------------------------+
+     | - originator : Workstation                              |
+     | - destination : Node                                    |
+     | - content : String                                      |
+     +---------------------------------------------------------+
+```
+
+**Notation used:** △ = generalisation (inheritance) · ◆ = composition · plain line = association · `-` private, `+` public · multiplicities `1`, `0..*`, `2..*`.
+
+**Design notes:** Node is abstract because every concrete node is one of the three kinds. Only Workstation has `originate()`, matching "workstations are originators". `forward()` passes a packet to `next` until it reaches its destination, which models the circular token-ring flow.
 
 ---
 

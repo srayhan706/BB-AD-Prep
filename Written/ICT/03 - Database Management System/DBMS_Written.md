@@ -5,7 +5,7 @@
 >
 > **How to use:** Written-exam bank: Part B has full model answers, Part C is the night-before cheat sheet. This topic's MCQs (old Part A) now live in `Preliminary/ICT/05 - Database Management System/DBMS_MCQ.md`.
 >
-> ⭐ = very frequently asked  |  🧮 = numerical / trace problem (written exam favourite)
+> ⭐ = very frequently asked  |  🧮 = numerical / trace problem (written exam favourite)  |  📜 = asked in a previous exam (source in brackets)
 
 ---
 
@@ -385,6 +385,101 @@ Log records: `<T start>`, `<T, X, old, new>`, `<T commit>`, `<T abort>`.
 | After crash | REDO committed; ignore others | UNDO uncommitted, REDO committed |
 
 **Recovery rule:** scan the log; transaction with `<start>` and `<commit>` → **REDO**; `<start>` without `<commit>` → **UNDO** (in reverse order). **Checkpoints** mean only transactions active since the last checkpoint need examination. **ARIES** is the industrial algorithm (analysis, redo, undo phases).
+
+---
+
+### Q16. ⭐⭐⭐ 📜 Given Account_Info(Acc_no, Acc_name, Balance, Branch_name, Branch_city, Assets), decompose it, identify the primary and foreign keys, and state the normal form. *(BB AD ICT 2025 written)*
+
+**Functional dependencies (stated assumptions):**\
+Acc_no → Acc_name, Balance, Branch_name (each account belongs to one branch)\
+Branch_name → Branch_city, Assets (each branch has one city and one asset value)
+
+**Candidate key:** Acc_no⁺ = {Acc_no, Acc_name, Balance, Branch_name, Branch_city, Assets} → **Acc_no** is the key.
+
+**Normal form of the original table:**
+- **1NF:** yes (atomic values).
+- **2NF:** yes. The key is a single attribute, so no partial dependency is possible.
+- **3NF:** **no**. Acc_no → Branch_name → Branch_city, Assets is a **transitive dependency** (a non-key attribute determines other non-key attributes).
+- So the original table is in **2NF**. Problems: branch data repeats for every account (update anomaly); a new branch cannot be stored until it has an account (insertion anomaly); deleting a branch's last account loses the branch (deletion anomaly).
+
+**Decomposition:**
+
+```
+ Account(Acc_no, Acc_name, Balance, Branch_name)        Branch(Branch_name, Branch_city, Assets)
+         ------                    ===========  -------------------------> -----------
+         PK                        FK                                      PK
+```
+
+| Table | Primary key | Foreign key |
+|---|---|---|
+| **Account**(Acc_no, Acc_name, Balance, Branch_name) | **Acc_no** | **Branch_name** → Branch(Branch_name) |
+| **Branch**(Branch_name, Branch_city, Assets) | **Branch_name** | – |
+
+**Result:** both tables are in **3NF** (and **BCNF**, since every determinant is a key). The decomposition is **lossless** (the common attribute Branch_name is the key of Branch) and **dependency-preserving** (each FD lies inside one table).
+
+```sql
+CREATE TABLE Branch (
+    Branch_name  VARCHAR(40) PRIMARY KEY,
+    Branch_city  VARCHAR(30),
+    Assets       DECIMAL(18,2)
+);
+CREATE TABLE Account (
+    Acc_no       CHAR(13) PRIMARY KEY,
+    Acc_name     VARCHAR(60) NOT NULL,
+    Balance      DECIMAL(15,2) CHECK (Balance >= 0),
+    Branch_name  VARCHAR(40) REFERENCES Branch(Branch_name)
+);
+```
+
+(The exam's schema listed Acc_name but no account number. Introduce Acc_no as the key and say so, since a name cannot identify an account uniquely.)
+
+---
+
+### Q17. ⭐⭐ 🧮 📜 Movies(mid, title, year), People(pid, name), Genres(gid, genre), HasRole(pid, mid, role), HasGenre(gid, mid). Write SQL to return the number of movies that are romantic comedies. *(BB Assistant Programmer 2023 written)*
+
+**Case 1: "romantic comedy" is one genre value.**
+
+```sql
+SELECT COUNT(DISTINCT m.mid) AS romcom_count
+FROM Movies m
+JOIN HasGenre hg ON hg.mid = m.mid
+JOIN Genres  g  ON g.gid  = hg.gid
+WHERE g.genre = 'romantic comedy';
+```
+
+**Case 2: a romantic comedy is a movie tagged with both "romance" and "comedy"** (the more realistic design):
+
+```sql
+SELECT COUNT(*) AS romcom_count
+FROM (
+    SELECT hg.mid
+    FROM HasGenre hg
+    JOIN Genres g ON g.gid = hg.gid
+    WHERE g.genre IN ('romance', 'comedy')
+    GROUP BY hg.mid
+    HAVING COUNT(DISTINCT g.genre) = 2
+) AS t;
+```
+
+Equivalent with `EXISTS`: count movies m where a romance tag **and** a comedy tag exist for m. A plain `WHERE genre = 'romance' AND genre = 'comedy'` returns nothing, because one row cannot hold two values.
+
+**Related queries often asked on this schema:**
+
+```sql
+-- Number of roles played by each person
+SELECT p.name, COUNT(*) AS roles
+FROM People p JOIN HasRole r ON r.pid = p.pid
+GROUP BY p.pid, p.name;
+
+-- Titles of movies released after 2010 with their genres
+SELECT m.title, g.genre
+FROM Movies m
+JOIN HasGenre hg ON hg.mid = m.mid
+JOIN Genres g ON g.gid = hg.gid
+WHERE m.year > 2010;
+```
+
+All queries were run on sample data in SQLite. On sample data where movies 1 and 4 have both tags, Case 2 returns **2**.
 
 ---
 

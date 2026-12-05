@@ -5,7 +5,7 @@
 >
 > **How to use:** Written-exam bank: Part B has full model answers, Part C is the night-before cheat sheet. This topic's MCQs (old Part A) now live in `Preliminary/ICT/01 - Data Structures and Algorithms/DSA_MCQ.md`.
 >
-> ⭐ = very frequently asked  |  🧮 = numerical / trace problem (written exam favourite)
+> ⭐ = very frequently asked  |  🧮 = numerical / trace problem (written exam favourite)  |  📜 = asked in a previous exam (source in brackets)
 
 ---
 
@@ -537,6 +537,93 @@ Not solvable by Master theorem: `T(n) = T(n−1) + n` → substitution gives **�
 | Hash table | Dictionaries, caches, DB indexing, symbol tables, duplicate detection |
 | Trie | Autocomplete, spell-check, IP routing (longest prefix match) |
 | B/B+ Tree | Database and file-system indexes |
+
+---
+
+### Q22. ⭐⭐⭐ 🧮 📜 Convert the array (56, 33, 48, 29, 99, 12, 344) into a min-heap. *(BB AD ICT 2025 written)*
+
+**Min-heap property:** every parent ≤ its children; the tree is complete (filled level by level, left to right). Array (0-based): children of i are 2i + 1 and 2i + 2.
+
+**Method 1: bottom-up heapify (Floyd, O(n)).** Start at the last internal node ⌊n/2⌋ − 1 = 2 and sift down each node to index 0.
+
+```
+ Initial tree               Step 1: i = 2 (48)          Step 2: i = 1 (33)          Step 3: i = 0 (56)
+                            48 > 12, swap               33 > 29, swap               swap 12, then 48
+        56                         56                          56                          12
+      /    \                     /    \                      /    \                      /    \
+    33      48                 33      12                  29      12                  29      48
+   /  \    /  \               /  \    /  \                /  \    /  \                /  \    /  \
+  29  99  12  344            29  99  48  344             33  99  48  344             33  99  56  344
+```
+
+| Step | Node | Action | Array |
+|---|---|---|---|
+| 0 | | Start | [56, 33, 48, 29, 99, 12, 344] |
+| 1 | i = 2 (48) | Smaller child 12 → swap | [56, 33, **12**, 29, 99, **48**, 344] |
+| 2 | i = 1 (33) | Smaller child 29 → swap | [56, **29**, 12, **33**, 99, 48, 344] |
+| 3 | i = 0 (56) | Smaller child 12 → swap; 56 now at i = 2, smaller child 48 → swap | [**12**, 29, **48**, 33, 99, **56**, 344] |
+
+**Final min-heap: [12, 29, 48, 33, 99, 56, 344]** (root 12; level 1: 29, 48; level 2: 33, 99, 56, 344).
+
+**Method 2: insert one by one (sift up, O(n log n)).** Inserting 56, 33, 48, 29, 99, 12, 344 in order gives **[12, 33, 29, 56, 99, 48, 344]**. It is also a valid min-heap: the method changes the arrangement but not the root.
+
+**Check:** 12 ≤ 29, 48 · 29 ≤ 33, 99 · 48 ≤ 56, 344 ✓. Both results were verified by running the algorithms.
+
+---
+
+### Q23. ⭐⭐ 🧮 📜 h(k) = k mod 13. Insert keys 10, 3, 6, 16, 17, 19 in order using linear probing. Show all work. *(BB Assistant Programmer 2023 written)*
+
+**Linear probing:** if slot h(k) is taken, try h(k) + 1, h(k) + 2, … (mod 13).
+
+| Key | h(k) = k mod 13 | Probes | Stored at |
+|---|---|---|---|
+| 10 | 10 | 10 free | **10** |
+| 3 | 3 | 3 free | **3** |
+| 6 | 6 | 6 free | **6** |
+| 16 | 3 | 3 taken → 4 free | **4** |
+| 17 | 4 | 4 taken → 5 free | **5** |
+| 19 | 6 | 6 taken → 7 free | **7** |
+
+```
+ Index : 0   1   2   3   4   5   6   7   8   9   10  11  12
+ Table : -   -   -   3   16  17  6   19  -   -   10  -   -
+```
+
+**Observations:** 10, 3 and 6 went straight in; 16, 17 and 19 each needed one extra probe. Keys 3, 16, 17, 6, 19 now form one run (indices 3–7): this is **primary clustering**, the main weakness of linear probing. Quadratic probing (h + i²) or double hashing spreads keys better. Load factor α = 6/13 ≈ 0.46.
+
+---
+
+### Q24. ⭐⭐ 🧮 📜 A complete binary tree has 7 vertices numbered 1–7 as in a binary heap. Write its adjacency list and the equivalent adjacency matrix. *(BB Assistant Programmer 2023 written)*
+
+Heap numbering (1-based): children of i are 2i and 2i + 1, so the edges are 1–2, 1–3, 2–4, 2–5, 3–6, 3–7 (n − 1 = 6 edges).
+
+```
+            1
+          /   \
+         2     3
+        / \   / \
+       4   5 6   7
+```
+
+**Adjacency list (tree as an undirected graph):**\
+1: 2, 3 · 2: 1, 4, 5 · 3: 1, 6, 7 · 4: 2 · 5: 2 · 6: 3 · 7: 3\
+(If edges are directed parent → child, the list is 1: 2, 3 · 2: 4, 5 · 3: 6, 7 · 4–7: empty.)
+
+**Adjacency matrix (undirected, symmetric):** a[i][j] = 1 if i and j are joined.
+
+| | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| **1** | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
+| **2** | 1 | 0 | 0 | 1 | 1 | 0 | 0 |
+| **3** | 1 | 0 | 0 | 0 | 0 | 1 | 1 |
+| **4** | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| **5** | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| **6** | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| **7** | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+
+For the **directed** (parent → child) version keep only rows 1–3 of the upper part: a[1][2] = a[1][3] = a[2][4] = a[2][5] = a[3][6] = a[3][7] = 1, everything else 0. Do not mix the two (a matrix with child edges in rows 1–3 and parent edges in rows 4–7 is inconsistent).
+
+**Checks:** the undirected matrix has 2 × 6 = 12 ones (each edge twice); row sums give degrees (1: 2, 2: 3, 3: 3, leaves: 1). Space: matrix O(V²) = 49 cells vs list O(V + E).
 
 ---
 

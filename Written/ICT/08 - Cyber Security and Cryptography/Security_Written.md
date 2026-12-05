@@ -5,7 +5,7 @@
 >
 > **How to use:** Written-exam bank: Part B has full model answers, Part C is the night-before cheat sheet. This topic's MCQs (old Part A) now live in `Preliminary/ICT/07 - Cybersecurity, Secure Programming and Data Security/Security_MCQ.md`.
 >
-> ⭐ = very frequently asked  |  🧮 = numerical / trace problem (written exam favourite)
+> ⭐ = very frequently asked  |  🧮 = numerical / trace problem (written exam favourite)  |  📜 = asked in a previous exam (source in brackets)
 
 ---
 
@@ -270,6 +270,95 @@ Types: **Stored**, **Reflected** (in URL parameter), **DOM-based**. **Prevention
 - Compliance: ISO/IEC 27001, PCI DSS (cards), SWIFT CSP, Bangladesh Bank ICT Security Guideline
 
 **Types:** internal vs external; compliance vs technical; continuous auditing via automated tools.
+
+---
+
+### Q13. ⭐⭐⭐ 🧮 📜 Describe a man-in-the-middle attack on Diffie-Hellman key exchange in which the adversary generates two key pairs. How is it prevented? *(BB Assistant Programmer 2023 written)*
+
+**Normal DH:** public p (prime) and g. Alice picks secret a and sends A = gᵃ mod p; Bob picks b and sends B = gᵇ mod p; both compute K = gᵃᵇ mod p.
+
+**Attack:** Mallory sits on the path, picks **two secrets m₁ and m₂**, and replaces the exchanged values:
+
+```
+   Alice                         Mallory                           Bob
+   A = g^a  ----- A ----------->  keeps A
+                                  sends M1 = g^m1 --------------->  receives "Alice's" value
+            <---- M2 = g^m2 ----  keeps B  <------------ B = g^b ---
+   K1 = M2^a = g^(a*m2)           K1 = A^m2   (shares K1 with Alice)
+                                  K2 = B^m1   (shares K2 with Bob)  K2 = M1^b = g^(b*m1)
+```
+
+**Numerical example (p = 23, g = 5; a = 6, b = 15, m₁ = 3, m₂ = 7):**\
+A = 5⁶ mod 23 = 8 · B = 5¹⁵ mod 23 = 19 · M₁ = 5³ mod 23 = 10 · M₂ = 5⁷ mod 23 = 17\
+Alice computes K₁ = 17⁶ mod 23 = **12**; Mallory computes 8⁷ mod 23 = **12** (same key with Alice).\
+Bob computes K₂ = 10¹⁵ mod 23 = **5**; Mallory computes 19³ mod 23 = **5** (same key with Bob).\
+Mallory decrypts each message with one key, reads or changes it, and re-encrypts it with the other. Neither victim notices. (Values computed by program.)
+
+**Why it works:** plain DH gives **no authentication**; each party cannot tell whose public value it received.
+
+**Prevention:**
+- **Authenticated DH:** sign the DH public values with long-term private keys (station-to-station protocol).
+- **Certificates/PKI:** as in **TLS** (DHE/ECDHE with a server certificate), the client verifies the signature over the server's DH value.
+- Pre-shared keys or out-of-band fingerprint checks (e.g. "safety numbers" in messaging apps).
+
+---
+
+### Q14. ⭐⭐ 📜 Preserving confidentiality, integrity and availability restates the concern over interception, falsification, masquerade and denial of service. Explain how the first three relate to the last four. *(BB Assistant Programmer 2023 written)*
+
+| Threat | Meaning | Goal attacked | Countermeasures |
+|---|---|---|---|
+| **Interception** | Unauthorised party **reads** data in transit or storage (eavesdropping, sniffing) | **Confidentiality** | Encryption (TLS, VPN, encryption at rest), access control |
+| **Falsification (modification)** | Data is **altered** without authorisation (changing a transfer amount) | **Integrity** | Hashes, MACs, digital signatures, checksums, database constraints, audit trails |
+| **Masquerade (fabrication)** | Attacker **pretends to be** a legitimate user/system and injects false data | **Integrity** (authenticity of origin) | Strong authentication, MFA, digital certificates, signatures |
+| **Denial of service (interruption)** | Legitimate users **cannot access** the service | **Availability** | Redundancy, load balancing, anti-DDoS, rate limiting, backups, DR site |
+
+**Summary:** interception → confidentiality; falsification and masquerade → integrity (and authenticity); denial of service → availability. Banking example: a SWIFT message read in transit (interception), changed beneficiary (falsification), sent with stolen operator credentials (masquerade, as in the 2016 heist), or the RTGS system flooded (DoS).
+
+---
+
+### Q15. ⭐⭐ 📜 A company wants to add end-to-end encryption to its messaging system. Which OSI layer is most suitable considering development time, maintainability and cost? Give reasons. *(BB Assistant Programmer 2023 written)*
+
+**Answer: the application layer (Layer 7).**
+
+| Reason | Explanation |
+|---|---|
+| **True end-to-end** | Only the application at each end sees the plaintext; data stays encrypted through every server, proxy and network device. Lower layers (TLS at layers 4–6, IPsec at layer 3) protect only hop to hop or host to host, so the message server can still read it |
+| **Development time** | Mature libraries (e.g. libsodium, the Signal protocol, OpenPGP) can be called directly from the app |
+| **Maintainability** | Updates ship with the application; no change to OS kernels, routers or network hardware |
+| **Cost** | No new network equipment; works over any existing network and transport |
+| **Platform independence** | The same code runs on Android, iOS, web and desktop clients |
+
+**Why not other layers:**
+- **Network layer (IPsec):** secures traffic between hosts/gateways, but the message is decrypted at the server; needs OS/network configuration.
+- **Transport layer (TLS):** standard for client-server links, but it ends at the server (not end-to-end between users).
+- **Data link/physical:** protect a single link only; needs special hardware.
+
+In practice, use **TLS for transport security plus application-layer end-to-end encryption** for message content (defence in depth).
+
+---
+
+### Q16. ⭐⭐⭐ 📜 Short note: how AI and machine learning can mitigate cyber-attacks on the banking system. *(BB AD ICT 2025 written)*
+
+**Problem:** banks face phishing, account takeover, malware/ransomware, card and MFS fraud, insider misuse and APTs. Rule- and signature-based tools miss **new** patterns and produce many false alarms.
+
+**How AI/ML helps:**
+
+| Use | How it works | Banking example |
+|---|---|---|
+| **Anomaly detection** | Unsupervised models learn normal behaviour and flag deviations | Unusual login time/location, abnormal SWIFT or RTGS message volume |
+| **Fraud detection** | Supervised models (gradient boosting, neural networks) score each transaction in real time | Block a card or MFS transaction with a high fraud score |
+| **Phishing and spam detection** | NLP classifies emails, SMS and URLs | Quarantine spoofed "Bangladesh Bank" emails |
+| **Malware detection** | ML on file features and behaviour (EDR) | Detect new ransomware strains without a signature |
+| **User and entity behaviour analytics (UEBA)** | Baselines for each user/device | Spot an insider downloading unusual customer data |
+| **SOC automation (SOAR)** | ML triages and correlates SIEM alerts; AI assistants summarise incidents | Faster response, fewer false positives |
+| **Biometrics and liveness** | Computer vision for face matching in e-KYC | Stop deepfake or photo spoofing |
+| **Threat intelligence** | ML correlates indicators across sources | Predict and block attack campaigns |
+
+**Benefits:** detects unknown (zero-day) patterns, works in real time on huge volumes, fewer false positives over time, frees analysts for complex cases.
+
+**Limitations and risks:** needs quality labelled data; **adversarial attacks** and data poisoning; attackers also use AI (deepfake voices, AI-written phishing); "black-box" decisions need **explainability** for regulators and customers; model drift needs retraining; privacy of customer data.
+
+**Conclusion:** AI/ML does not replace basic controls (patching, MFA, segmentation, staff awareness). Used with **human oversight** inside a defence-in-depth programme, it makes a bank's detection and response much faster and more accurate.
 
 ---
 

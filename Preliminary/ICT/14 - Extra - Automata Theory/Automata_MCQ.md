@@ -5,7 +5,7 @@
 >
 > **How to use:** Attempt each question before reading its green **Answer** box. Marking: +1 per correct answer, −0.25 per wrong answer.
 >
-> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem
+> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem  |  📜 = asked in a previous exam (source in brackets after the question)
 
 ---
 
@@ -19,6 +19,7 @@
   - [A5. CFG, Ambiguity, Simplification, CNF, CYK](#a5-cfg-ambiguity-simplification-cnf-cyk)
   - [A6. Chomsky Hierarchy, PDA, Turing Machine](#a6-chomsky-hierarchy-pda-turing-machine)
   - [A7. Decidability, P & NP](#a7-decidability-p--np)
+  - [A8. Previous-Exam Questions: Automata, Discrete Maths and Numerical Methods](#a8-previous-exam-questions-automata-discrete-maths-and-numerical-methods)
 
 ---
 
@@ -1015,4 +1016,107 @@ Inclusion: Regular ⊂ CFL ⊂ CSL ⊂ REL
 <details><summary>Answer</summary>
 
 **(b) SAT**
+</details>
+
+## A8. Previous-Exam Questions: Automata, Discrete Maths and Numerical Methods
+
+From the **49th BCS Computer Science (2025)** paper. Discrete mathematics and numerical methods are **outside the Bangladesh Bank circular**; they are kept here only because the BCS paper tested them. Do these last.
+
+**88.** ⭐ 📜 Which is true for a DFA? *(49th BCS CS 2025)*
+- (a) It can have ε-transitions
+- (b) It accepts all context-free languages
+- (c) It accepts exactly the regular languages
+- (d) It can have several transitions on one symbol from a state
+
+<details><summary>Answer</summary>
+
+**(c) It accepts exactly the regular languages:** ε-moves and multiple transitions are NFA features; context-free languages need a PDA.
+</details>
+
+**89.** 📜 Pushdown automata are equivalent in power to: *(49th BCS CS 2025)*
+- (a) Regular expressions
+- (b) Context-free grammars
+- (c) Context-sensitive grammars
+- (d) Turing machines
+
+<details><summary>Answer</summary>
+
+**(b) Context-free grammars:** PDAs recognise exactly the context-free languages.
+</details>
+
+**90.** 📜 A relation R on a set is an **equivalence relation** if it is: *(49th BCS CS 2025)*
+- (a) Reflexive and symmetric
+- (b) Reflexive and transitive
+- (c) Symmetric and transitive
+- (d) Reflexive, symmetric and transitive
+
+<details><summary>Answer</summary>
+
+**(d) Reflexive, symmetric and transitive:** All three properties are required by definition.
+</details>
+
+**91.** 📜 The **contrapositive** of "If it rains, the home team wins" is: *(49th BCS CS 2025)*
+- (a) If the home team wins, it rains
+- (b) If the home team does not win, it does not rain
+- (c) If it does not rain, the home team does not win
+- (d) The home team wins whenever it rains
+
+<details><summary>Answer</summary>
+
+**(b) If the home team does not win, it does not rain:** Contrapositive of p → q is ¬q → ¬p (logically equivalent). (a) is the converse and (c) the inverse.
+</details>
+
+**92.** 🧮 📜 The number of binary strings of length 5 is: *(49th BCS CS 2025)*
+- (a) 10
+- (b) 25
+- (c) 32
+- (d) 64
+
+<details><summary>Answer</summary>
+
+**(c) 32:** Each position has 2 choices: 2⁵ = 32.
+</details>
+
+**93.** 📜 Newton's **backward** interpolation formula works best when the interpolation point is: *(49th BCS CS 2025)*
+- (a) Near the beginning of the table
+- (b) Near the end of the table
+- (c) Between unequally spaced points
+- (d) Outside the table
+
+<details><summary>Answer</summary>
+
+**(b) Near the end of the table:** Backward differences start from the last tabulated value; the forward formula is used near the start. Both need equal spacing.
+</details>
+
+**94.** 📜 The **bisection** method is used to: *(49th BCS CS 2025)*
+- (a) Find eigenvalues
+- (b) Solve linear systems
+- (c) Find roots of non-linear equations
+- (d) Integrate numerically
+
+<details><summary>Answer</summary>
+
+**(c) Find roots of non-linear equations:** It repeatedly halves an interval [a, b] where f(a) and f(b) have opposite signs.
+</details>
+
+**95.** 📜 Which is an **iterative** method for linear systems? *(49th BCS CS 2025)*
+- (a) Gauss elimination
+- (b) Gauss-Seidel
+- (c) Cramer's rule
+- (d) Matrix inversion
+
+<details><summary>Answer</summary>
+
+**(b) Gauss-Seidel:** Gauss-Seidel refines a guess repeatedly; the others are direct methods.
+</details>
+
+**96.** 📜 Which numerical method finds the dominant **eigenvalue** of a matrix? *(49th BCS CS 2025)*
+- (a) Gauss elimination
+- (b) Power method
+- (c) Newton interpolation
+- (d) Trapezoidal rule
+
+<details><summary>Answer</summary>
+
+**(b) Power method:** The power method multiplies a vector by the matrix repeatedly until it converges to the dominant eigenvector.
 </details>

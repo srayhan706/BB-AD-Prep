@@ -5,7 +5,7 @@
 >
 > **How to use:** Part A is the core bank carried over from the topic notes; Part B is a newer practice set. Attempt each question before reading its green **Answer** box. Marking: +1 per correct answer, −0.25 per wrong answer.
 >
-> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem
+> ⭐ = very frequently asked (⭐⭐/⭐⭐⭐ for higher priority)  |  🧮 = numerical / trace problem  |  📜 = asked in a previous exam (source in brackets after the question)
 
 ---
 
@@ -25,6 +25,7 @@
   - [B4. SQL](#b4-sql)
   - [B5. Relational Algebra](#b5-relational-algebra)
   - [B6. Indexing, Transactions, Concurrency and Recovery](#b6-indexing-transactions-concurrency-and-recovery)
+  - [B7. Previous-Exam Questions](#b7-previous-exam-questions)
 
 ---
 
@@ -1638,4 +1639,155 @@ id | name   | dept | salary
 <details><summary>Answer</summary>
 
 **(b) Consistency, Availability, Partition tolerance:** When a partition happens, a system must choose consistency (CP, e.g. HBase) or availability (AP, e.g. Cassandra).
+</details>
+
+## B7. Previous-Exam Questions
+
+Questions from the **BB AD (ICT) 2025**, **BB Assistant Programmer 2023** and **49th BCS Computer Science (2025)** papers. Already in this bank: NoSQL document database (Q71), primary key properties (Q11), metadata (Q8), B+ tree leaves hold the data (Q46), DELETE vs TRUNCATE vs DROP (Q30).
+
+**144.** ⭐ 📜 Which is **not** an ACID property? *(49th BCS CS 2025)*
+- (a) Authenticity
+- (b) Consistency
+- (c) Isolation
+- (d) Durability
+
+<details><summary>Answer</summary>
+
+**(a) Authenticity:** ACID = Atomicity, Consistency, Isolation, Durability. Authenticity is a security goal.
+</details>
+
+**145.** ⭐ 📜 Money is debited from A but never credited to B. Which ACID property has been violated? *(BB AD ICT 2025)*
+- (a) Atomicity
+- (b) Consistency
+- (c) Isolation
+- (d) Durability
+
+<details><summary>Answer</summary>
+
+**(a) Atomicity:** A transfer must happen completely or not at all; the recovery manager undoes the partial debit.
+</details>
+
+**146.** 📜 "Either all of its operations are executed or none" describes: *(49th BCS CS 2025)*
+- (a) Consistency
+- (b) Isolation
+- (c) Atomicity
+- (d) Durability
+
+<details><summary>Answer</summary>
+
+**(c) Atomicity:** Atomicity treats a transaction as one indivisible unit.
+</details>
+
+**147.** 📜 Which ACID property keeps a committed transaction's changes after a system failure? *(BB AD ICT 2025)*
+- (a) Atomicity
+- (b) Consistency
+- (c) Isolation
+- (d) Durability
+
+<details><summary>Answer</summary>
+
+**(d) Durability:** Durability is ensured by the redo log/write-ahead logging.
+</details>
+
+**148.** ⭐ 📜 Which clause of an SQL query is processed **first**? *(BB AD ICT 2025)*
+- (a) WHERE
+- (b) SELECT
+- (c) FROM
+- (d) ORDER BY
+
+<details><summary>Answer</summary>
+
+**(c) FROM:** Logical order: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY.
+</details>
+
+**149.** ⭐ 📜 Which is a **DML** command? *(BB AD ICT 2025)*
+- (a) CREATE
+- (b) DELETE
+- (c) DROP
+- (d) ALTER
+
+<details><summary>Answer</summary>
+
+**(b) DELETE:** DML = SELECT, INSERT, UPDATE, DELETE. CREATE, DROP and ALTER are DDL.
+</details>
+
+**150.** 📜 Which is a **DDL** command? *(BB AD ICT 2025)*
+- (a) SELECT
+- (b) INSERT
+- (c) UPDATE
+- (d) CREATE
+
+<details><summary>Answer</summary>
+
+**(d) CREATE:** DDL defines structure: CREATE, ALTER, DROP, TRUNCATE, RENAME.
+</details>
+
+**151.** ⭐ 📜 Which makes data access from a database **faster**? *(BB AD ICT 2025; also 49th BCS CS 2025)*
+- (a) Indexing
+- (b) Normalization
+- (c) Denormalization
+- (d) All of the above
+
+<details><summary>Answer</summary>
+
+**(a) Indexing:** An index (B+ tree or hash) locates rows without a full table scan. Denormalisation can also speed some reads, but the standard answer is indexing.
+</details>
+
+**152.** 📜 The ability to change the schema at one level without changing the next higher level is data: *(49th BCS CS 2025)*
+- (a) Binding
+- (b) Abstraction
+- (c) Mapping
+- (d) Independence
+
+<details><summary>Answer</summary>
+
+**(d) Independence:** Physical data independence (internal → conceptual) and logical data independence (conceptual → external).
+</details>
+
+**153.** 📜 Which command makes all changes of the current transaction permanent? *(49th BCS CS 2025)*
+- (a) SAVEPOINT
+- (b) COMMIT
+- (c) SAVE
+- (d) ROLLBACK
+
+<details><summary>Answer</summary>
+
+**(b) COMMIT:** COMMIT ends the transaction and makes its changes durable; ROLLBACK undoes them; SAVEPOINT marks a point inside a transaction.
+</details>
+
+**154.** 📜 Which reduces redundancy and improves data integrity? *(49th BCS CS 2025)*
+- (a) Indexing
+- (b) Normalization
+- (c) Denormalization
+- (d) Partitioning
+
+<details><summary>Answer</summary>
+
+**(b) Normalization:** Normalisation decomposes tables (1NF → BCNF) to remove redundancy and insert/update/delete anomalies.
+</details>
+
+**155.** 🧮 📜 Table EMPLOYEE has 10 rows and a UNIQUE, non-NULL SALARY column. What does this return? *(BB Asst. Programmer 2023)*
+```sql
+SELECT COUNT(*) FROM EMPLOYEE
+WHERE SALARY > ALL (SELECT SALARY FROM EMPLOYEE);
+```
+- (a) 10
+- (b) 9
+- (c) 5
+- (d) 0
+
+<details><summary>Answer</summary>
+
+**(d) 0:** No salary is greater than **all** salaries, including itself, so the count is 0.
+</details>
+
+**156.** ⭐ 📜 Schema (Acc_no, Branch_name, Acc_name, Balance, Branch_city, Assets) with Branch_name → Branch_city, Assets is decomposed into Account(**Acc_no**, Acc_name, Balance, Branch_name) and Branch(**Branch_name**, Branch_city, Assets). The foreign key is: *(BB AD ICT 2025 written)*
+- (a) Acc_no in Branch
+- (b) Branch_name in Account
+- (c) Assets in Account
+- (d) Branch_city in Branch
+
+<details><summary>Answer</summary>
+
+**(b) Branch_name in Account:** Account.Branch_name refers to the primary key of Branch. The split removes the transitive dependency Acc_no → Branch_name → Branch_city, Assets, so both tables are in 3NF.
 </details>
